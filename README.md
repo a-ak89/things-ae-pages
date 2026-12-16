@@ -25,8 +25,12 @@ for the next order.
    sends it to Ali on WhatsApp/Instagram DM; Ali verifies it against the
    database (7 stamp rows for that passport ID) before applying the discount.
 
-Stamp codes are single-use: in database mode a unique constraint stops a
-code being redeemed twice or by two passports.
+Stamp codes must be **pre-issued by Ali** in the private `stamp_codes`
+table (SQL below generates a batch). In database mode the page cannot
+insert stamps directly; it calls the `redeem_stamp` function, which
+accepts only a pre-issued, unused code and marks it used exactly once.
+An invented `?stamp=XYZ` link is rejected — without this, anyone could
+open seven made-up links and claim the 20% code without buying.
 
 ## Deploy to GitHub Pages
 
@@ -44,11 +48,12 @@ code being redeemed twice or by two passports.
 6. Test one card end to end before writing the rest. Do not lock cards
    irreversibly.
 
-## Database setup (Supabase, free) — needed for real stamps
+## Database setup (Supabase, free) — required before giving the passport to customers
 
-Until this is done, `passport.html` runs in localStorage mode: stamps are
-saved on the customer's own phone only (works today, but stamps are lost if
-they change phone, and Ali cannot verify them). Database mode fixes both.
+Until this is done, `passport.html` runs in localStorage trial mode:
+stamps are saved on the customer's own phone only, Ali cannot verify
+them, and anyone can fake them. The page shows a trial-mode notice in
+that state. Do not write customer stamp cards until database mode is on.
 
 1. Create a free project at https://supabase.com (any name, e.g.
    `things-ae-passport`). Wait for it to finish provisioning.
@@ -62,35 +67,85 @@ they change phone, and Ali cannot verify them). Database mode fixes both.
      created_at timestamptz not null default now()
    );
 
-   alter table public.stamps enable row level security;
+   -- private list of codes Ali issues; no public access at all
+   create table public.stamp_codes (
+     code text primary key,
+     created_at timestamptz not null default now(),
+     redeemed_at timestamptz,
+     passport_id text
+   );
 
-   -- anyone may read stamps (passport IDs are unguessable enough for this use)
+   alter table public.stamps enable row level security;
+   alter table public.stamp_codes enable row level security;
+
+   -- anyone may read stamps for a passport ID they hold
    create policy "read stamps" on public.stamps
      for select using (true);
+   -- deliberately NO insert/update/delete policies on either table:
+   -- the only way in is the function below
 
-   -- anyone may redeem a stamp code; the unique constraint makes it one-time
-   create policy "redeem stamp" on public.stamps
-     for insert with check (true);
+   create or replace function public.redeem_stamp(p_passport_id text, p_code text)
+   returns text
+   language plpgsql
+   security definer
+   set search_path = public
+   as $$
+   declare
+     v_count int;
+     v_code text := upper(trim(p_code));
+   begin
+     select count(*) into v_count from public.stamps
+       where passport_id = p_passport_id;
+     if v_count >= 7 then
+       return 'full';
+     end if;
+
+     update public.stamp_codes
+        set redeemed_at = now(), passport_id = p_passport_id
+      where code = v_code and redeemed_at is null;
+     if not found then
+       if exists (select 1 from public.stamp_codes where code = v_code) then
+         return 'used';
+       end if;
+       return 'invalid';
+     end if;
+
+     insert into public.stamps (passport_id, stamp_code)
+     values (p_passport_id, v_code);
+     return 'ok';
+   end;
+   $$;
+
+   grant execute on function public.redeem_stamp(text, text) to anon;
    ```
 
-   No update/delete policies: rows cannot be changed or removed from the
-   public page.
-3. Go to **Project Settings → API** and copy:
+3. Issue a batch of stamp codes (run in SQL Editor whenever Ali needs
+   more; it prints the new codes to write on NFC cards / QR links as
+   `passport.html?stamp=CODE`):
+
+   ```sql
+   insert into public.stamp_codes (code)
+   select 'TH-' || upper(substr(md5(random()::text || clock_timestamp()::text), 1, 10))
+   from generate_series(1, 100)
+   on conflict do nothing
+   returning code;
+   ```
+
+   One code per order, never reuse a code, and keep unused codes
+   private — whoever holds a code can redeem its stamp.
+4. Go to **Project Settings → API** and copy:
    - **Project URL** → `SUPABASE_URL` in `passport.html`
    - **anon public** key → `SUPABASE_ANON_KEY` in `passport.html`
 
    The anon key is designed to be published in web pages; the policies
-   above are what protect the data. Never put the `service_role` key in
-   the page.
-4. Paste both values into the `CONFIG` block at the top of the script in
+   and function above are what protect the data. Never put the
+   `service_role` key in the page.
+5. Paste both values into the `CONFIG` block at the top of the script in
    `passport.html`, commit, and GitHub Pages redeploys automatically.
-5. Verify a gift code: Supabase → Table Editor → `stamps` → filter
-   `passport_id` = the customer's ID; 7 rows = genuine.
-
-Known limit: anyone who guesses a valid unused stamp code could redeem it,
-so stamp codes should be long/random (e.g. `ORD-1042-K7QX`), not sequential.
-A stricter setup (codes pre-issued in a table, redeemed via a database
-function) can be added later if abuse ever appears.
+6. Verify a gift code: Supabase → Table Editor → `stamps` → filter
+   `passport_id` = the customer's ID; 7 rows = genuine. The 20% code is
+   one-time: note it as used when applying it so it is not reused on a
+   later order.
 
 ## Still to decide / later
 

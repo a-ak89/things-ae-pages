@@ -107,8 +107,10 @@ const params = new URLSearchParams(location.search);
 /* ---------- identity ---------- */
 function newId(){
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
   let s = "";
-  for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
+  for (let i = 0; i < bytes.length; i++) s += chars[bytes[i] % chars.length];
   return s;
 }
 let passportId = (params.get("id") || localStorage.getItem("things_passport_id") || "").toUpperCase();
@@ -147,8 +149,10 @@ async function dbFetch(path, options){
 }
 
 /* Stamps are rows in table `stamps` (passport_id, stamp_code unique, created_at).
-   A stamp code can be redeemed once across all passports: the unique
-   constraint on stamp_code is what stops reuse. */
+   In database mode the page canNOT insert stamps directly. It calls the
+   `redeem_stamp` database function, which only accepts stamp codes Ali
+   pre-issued in the private `stamp_codes` table and marks each code used
+   exactly once — an invented ?stamp=XYZ link is rejected. See README.md. */
 async function loadStamps(){
   if (!dbMode) return localLoad().stamps;
   const rows = await dbFetch("stamps?passport_id=eq." + encodeURIComponent(passportId) +
@@ -166,15 +170,15 @@ async function redeemStamp(code){
     return { ok:true, stamps: state.stamps };
   }
   try {
-    await dbFetch("stamps", {
+    const result = await dbFetch("rpc/redeem_stamp", {
       method: "POST",
-      headers: { "Prefer": "return=minimal" },
-      body: JSON.stringify({ passport_id: passportId, stamp_code: code })
+      body: JSON.stringify({ p_passport_id: passportId, p_code: code })
     });
-    return { ok:true, stamps: await loadStamps() };
+    // result: "ok" | "used" | "invalid" | "full"
+    if (result === "ok") return { ok:true, stamps: await loadStamps() };
+    return { ok:false, reason: result || "error" };
   } catch(e) {
-    // 409 = unique violation = code already redeemed
-    return { ok:false, reason: String(e.message).includes("409") ? "used" : "error" };
+    return { ok:false, reason: "error" };
   }
 }
 
@@ -238,10 +242,17 @@ function showMsg(text, kind){
       }
       showMsg(result.reason === "used"
         ? "هالكود مستخدم من قبل، كل كود ختم يشتغل مرة وحدة بس."
+        : result.reason === "invalid"
+        ? "هالكود مو صحيح، تأكد إنك فتحت رابط البطاقة اللي وصلتك مع طلبك."
+        : result.reason === "full"
+        ? "جوازك مكتمل أصلًا، كود خصمك تحت. هالختم ما انحسب."
         : "ما قدرنا نختم الحين، جرب مرة ثانية بعد شوي.", "err");
     }
   }
   render(stamps, -1);
+  if (!dbMode && !stampCode) {
+    showMsg("وضع تجريبي: الأختام تنحفظ على هالتلفون بس للحين، وما تنحسب رسميًا إلا بعد ربط قاعدة البيانات.", "err");
+  }
 })();
 </script>
 </body>
