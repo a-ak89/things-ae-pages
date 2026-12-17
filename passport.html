@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="جواز الجامع من things.ae — كل عملية شراء ختم، وبعد 7 أختام خصم 20% على طلبك اللي بعده.">
+<meta name="description" content="جواز الهاوي من things.ae — كل عملية شراء ختم، وبعد 7 أختام خصم 20% على طلبك اللي بعده.">
 <link rel="icon" href="data:,">
-<title>جواز الجامع · things.ae</title>
+<title>جواز الهاوي · things.ae</title>
 <style>
   :root{--green:#0f3d2e;--green2:#155a42;--mint:#7ed6a2;--gold:#c9a24b;--gold2:#e8cf8a;--paper:#f7f1df;--ink:#1d2a24}
   *{box-sizing:border-box}
@@ -26,7 +26,7 @@
   .count{text-align:center;font-weight:800;color:var(--green);font-size:18px;margin:8px 0 18px}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:14px}
   .slot{aspect-ratio:1;border:2px dashed #cbbd8f;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#a2946c;background:#fffdf4;text-align:center;padding:6px}
-  .slot .n{font-size:22px;font-weight:800}
+  .slot .n{font-size:30px;font-weight:800}
   .slot .e{font-size:13px;font-weight:700}
   .slot .d{font-size:10px;min-height:12px}
   .slot.stamped{border:3px solid var(--green2);color:var(--green);background:#eaf5ec;transform:rotate(-6deg)}
@@ -60,7 +60,7 @@
     <div class="cover">
       <div class="brand">things.ae</div>
       <div class="seal" aria-hidden="true">🪂</div>
-      <h1>جواز الجامع</h1>
+      <h1>جواز الهاوي</h1>
       <p>كل عملية شراء ختم… وبعد سبعة أختام<br>خصم 20% على طلبك اللي بعده</p>
     </div>
     <div class="body">
@@ -96,7 +96,7 @@
       <p class="save" id="saveHint"></p>
     </div>
   </div>
-  <footer>جواز الجامع من <a href="https://www.instagram.com/things.ae/" target="_blank" rel="noopener noreferrer">things.ae</a> · عملات وميداليات تذكارية ومقتنيات نادرة</footer>
+  <footer>جواز الهاوي من <a href="https://www.instagram.com/things.ae/" target="_blank" rel="noopener noreferrer">things.ae</a> · عملات وميداليات تذكارية ومقتنيات نادرة</footer>
 </div>
 
 <script>
@@ -112,7 +112,8 @@ const CONFIG = {
   SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpmc21qc2p0dmJ4aHNveXBucGthIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NDAyNzcsImV4cCI6MjExMzAxNjI3N30.WXjiyvxlTE-N9XtV03klneWQIB6TPH8K4am34fGQ3sg"    // Project Settings -> API -> anon public key
 };
 
-const EMIRATES = ["أبوظبي","دبي","الشارقة","عجمان","أم القيوين","رأس الخيمة","الفجيرة"];
+const EMIRATES = ["🕌","🏙️","📖","🏰","⛵","⛰️","🌴"];
+const LANDMARKS = ["قصر الحصن","برج خليفة","دوار الكتاب","حصن عجمان","سفينة شراعية","جبل جيس","نخلة"];
 const TOTAL = 7;
 const params = new URLSearchParams(location.search);
 
@@ -198,7 +199,7 @@ const grid = document.getElementById("grid");
 EMIRATES.forEach((name, i) => {
   const d = document.createElement("div");
   d.className = "slot"; d.id = "slot" + i;
-  d.innerHTML = '<div class="n">' + (i + 1) + '</div><div class="e">' + name + '</div><div class="d"></div>';
+  d.innerHTML = '<div class="n">' + name + '</div><div class="e">' + LANDMARKS[i] + '</div><div class="d"></div>';
   grid.appendChild(d);
 });
 const bar = document.getElementById("bar"), count = document.getElementById("count"),
