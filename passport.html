@@ -176,7 +176,6 @@ async function redeemStamp(code){
   if (!dbMode) {
     const state = localLoad();
     if (state.stamps.some(s => s.code === code)) return { ok:false, reason:"used" };
-    if (state.stamps.length >= TOTAL) return { ok:false, reason:"full" };
     state.stamps.push({ code: code, at: new Date().toISOString() });
     localSave(state);
     return { ok:true, stamps: state.stamps };
@@ -205,23 +204,28 @@ EMIRATES.forEach((name, i) => {
 const bar = document.getElementById("bar"), count = document.getElementById("count"),
       gift = document.getElementById("gift"), msg = document.getElementById("msg");
 
-function giftCode(){ return "THINGS20-" + passportId; }
+function giftCode(cycle){ return "THINGS20-" + passportId + (cycle>1 ? "-" + cycle : ""); }
 
 function render(stamps, popIndex){
-  const n = Math.min(stamps.length, TOTAL);
+  const cycles = Math.floor(stamps.length / TOTAL);
+  const inCycle = stamps.length % TOTAL;
+  const n = (stamps.length>0 && inCycle===0) ? TOTAL : inCycle;
+  const cycleStamps = stamps.slice(stamps.length - n);
   bar.style.width = (n / TOTAL * 100) + "%";
-  count.textContent = n + " من " + TOTAL + " أختام" + (n >= TOTAL ? " — اكتمل الجواز" : "");
+  count.textContent = n + " من " + TOTAL + " أختام" + (cycles>0 ? " · جواز رقم " + (cycles + (n===TOTAL?0:1)) : "") + (n >= TOTAL ? " — اكتمل الجواز" : "");
   EMIRATES.forEach((_, i) => {
     const slot = document.getElementById("slot" + i);
     const stamped = i < n;
     slot.classList.toggle("stamped", stamped);
-    slot.classList.toggle("pop", i === popIndex);
-    slot.querySelector(".d").textContent = stamped && stamps[i]
-      ? new Date(stamps[i].at).toLocaleDateString("ar-AE") : "";
+    slot.classList.toggle("pop", i === (popIndex>=0 ? popIndex % TOTAL : -1));
+    slot.querySelector(".d").textContent = stamped && cycleStamps[i]
+      ? new Date(cycleStamps[i].at).toLocaleDateString("ar-AE") : "";
   });
-  if (n >= TOTAL) {
-    document.getElementById("giftCode").textContent = giftCode();
+  if (cycles >= 1) {
+    document.getElementById("giftCode").textContent = giftCode(cycles);
     gift.classList.add("show");
+  } else {
+    gift.classList.remove("show");
   }
 }
 function showMsg(text, kind){
@@ -237,14 +241,12 @@ function showMsg(text, kind){
 
   const stampCode = (params.get("stamp") || "").trim().toUpperCase();
   if (stampCode) {
-    if (stamps.length >= TOTAL) {
-      showMsg("جوازك مكتمل أصلًا، كود خصمك تحت. هالختم ما انحسب.", "err");
-    } else {
+    {
       const result = await redeemStamp(stampCode);
       if (result.ok) {
         const before = stamps.length;
         stamps = result.stamps;
-        showMsg("انختم ختمك الجديد، صاروا " + Math.min(stamps.length, TOTAL) + " من " + TOTAL + ".", "ok");
+        showMsg("انختم ختمك الجديد، صاروا " + (stamps.length % TOTAL || TOTAL) + " من " + TOTAL + ".", "ok");
         render(stamps, before);
         // strip the one-time code from the URL so a refresh/share can't replay it
         const u = new URL(location.href);
@@ -270,7 +272,7 @@ function showMsg(text, kind){
       const before = stamps.length;
       stamps = result.stamps;
       document.getElementById("manualCode").value = "";
-      showMsg("انختم ختمك الجديد، صاروا " + Math.min(stamps.length, TOTAL) + " من " + TOTAL + ".", "ok");
+      showMsg("انختم ختمك الجديد، صاروا " + (stamps.length % TOTAL || TOTAL) + " من " + TOTAL + ".", "ok");
       render(stamps, before);
     } else {
       showMsg(result.reason === "used" ? "هالكود مستخدم من قبل، كل كود ختم يشتغل مرة وحدة بس."
