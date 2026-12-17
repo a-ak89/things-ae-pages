@@ -45,6 +45,11 @@
   .rules ul{margin:0;padding-inline-start:20px}
   .save{margin-top:16px;text-align:center;font-size:13.5px;color:#52655b;line-height:1.9}
   .save a{color:var(--green2);font-weight:700}
+  .manual{margin-top:20px;background:#fffdf4;border:1px solid #e3dcc4;border-radius:16px;padding:16px;text-align:center}
+  .manual label{display:block;font-weight:800;color:var(--green);margin-bottom:10px}
+  .manual .row{display:flex;gap:8px}
+  .manual input{flex:1;min-width:0;padding:12px;border:1px solid #cbbd8f;border-radius:10px;font-size:16px;text-align:center;direction:ltr;text-transform:uppercase}
+  .manual button{padding:12px 18px;border:0;border-radius:10px;background:var(--green2);color:#fff;font-weight:800;font-size:16px;cursor:pointer}
   footer{color:#bcd8c6;text-align:center;font-size:13px;margin-top:18px;line-height:1.9}
   footer a{color:var(--gold2)}
 </style>
@@ -54,7 +59,7 @@
   <div class="passport">
     <div class="cover">
       <div class="brand">things.ae</div>
-      <div class="seal" aria-hidden="true">☂</div>
+      <div class="seal" aria-hidden="true">🪂</div>
       <h1>جواز الجامع</h1>
       <p>كل عملية شراء ختم… وبعد سبعة أختام<br>خصم 20% على طلبك اللي بعده</p>
     </div>
@@ -71,6 +76,13 @@
         <div style="font-size:22px;font-weight:900">🎉 كملت السبعة!</div>
         <p>ارسل هالكود لنا على الخاص في إنستغرام أو واتساب، وخصمك 20% على طلبك اللي بعده</p>
         <div class="code" id="giftCode">—</div>
+      </div>
+      <div class="manual">
+        <label for="manualCode">عندك كود ختم؟ دخله هنا</label>
+        <div class="row">
+          <input id="manualCode" placeholder="TH-XXXXXXXXXX" autocomplete="off">
+          <button id="manualBtn" type="button">اختم</button>
+        </div>
       </div>
       <div class="rules">
         <h2>كيف يشتغل جوازك؟</h2>
@@ -250,6 +262,23 @@ function showMsg(text, kind){
     }
   }
   render(stamps, -1);
+  document.getElementById("manualBtn").addEventListener("click", async function(){
+    const code = document.getElementById("manualCode").value.trim().toUpperCase();
+    if (!code) { showMsg("دخل كود الختم أول.", "err"); return; }
+    const result = await redeemStamp(code);
+    if (result.ok) {
+      const before = stamps.length;
+      stamps = result.stamps;
+      document.getElementById("manualCode").value = "";
+      showMsg("انختم ختمك الجديد، صاروا " + Math.min(stamps.length, TOTAL) + " من " + TOTAL + ".", "ok");
+      render(stamps, before);
+    } else {
+      showMsg(result.reason === "used" ? "هالكود مستخدم من قبل، كل كود ختم يشتغل مرة وحدة بس."
+        : result.reason === "invalid" ? "هالكود مو صحيح، تأكد من الكود اللي وصلك."
+        : result.reason === "full" ? "جوازك مكتمل أصلًا، كود خصمك تحت."
+        : "ما قدرنا نختم الحين، جرب مرة ثانية بعد شوي.", "err");
+    }
+  });
   if (!dbMode && !stampCode) {
     showMsg("وضع تجريبي: الأختام تنحفظ على هالتلفون بس للحين، وما تنحسب رسميًا إلا بعد ربط قاعدة البيانات.", "err");
   }
