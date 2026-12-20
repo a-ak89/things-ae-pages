@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="جواز الهاوي من things.ae — كل عملية شراء ختم، وبعد 7 أختام خصم 20% على طلبك اللي بعده.">
+<link rel="icon" href="data:,">
+<title>جواز الهاوي · things.ae</title>
+<style>
+  :root{--green:#0f3d2e;--green2:#155a42;--mint:#7ed6a2;--gold:#c9a24b;--gold2:#e8cf8a;--paper:#f7f1df;--ink:#1d2a24}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#0a2e22,#155a42);color:var(--ink);min-height:100vh;padding:20px 14px 40px}
+  .wrap{max-width:680px;margin:0 auto}
+  .passport{background:var(--paper);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .cover{background:radial-gradient(circle at 50% 30%,#1d6a4c,var(--green) 70%);color:#fff;text-align:center;padding:34px 20px 26px;border-bottom:4px solid var(--gold)}
+  .cover .brand{letter-spacing:2px;color:var(--gold2);font-weight:700;font-size:15px;direction:ltr}
+  .cover h1{margin:8px 0 4px;font-size:38px;color:#fff}
+  .cover p{margin:0;color:#cfe8d8;font-size:15px;line-height:1.8}
+  .seal{width:92px;height:92px;margin:18px auto 4px;border:3px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:40px;color:var(--gold2)}
+  .body{padding:22px 20px 26px}
+  .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:#52655b;margin-bottom:6px}
+  .meta b{color:var(--green)}
+  .progress{height:12px;background:#e3dcc4;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+  .bar{height:100%;width:0;background:linear-gradient(90deg,var(--green2),var(--gold));border-radius:99px;transition:width .6s ease}
+  .count{text-align:center;font-weight:800;color:var(--green);font-size:18px;margin:8px 0 18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(82px,1fr));gap:14px}
+  .slot{aspect-ratio:1;border:2px dashed #cbbd8f;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#a2946c;background:#fffdf4;text-align:center;padding:6px}
+  .slot .n{font-size:30px;font-weight:800}
+  .slot .e{font-size:13px;font-weight:700}
+  .slot .d{font-size:10px;min-height:12px}
+  .slot.stamped{border:3px solid var(--green2);color:var(--green);background:#eaf5ec;transform:rotate(-6deg)}
+  .slot.stamped .n::after{content:" ✓";color:var(--gold)}
+  .slot.pop{animation:pop .45s ease}
+  @keyframes pop{0%{transform:scale(1.7) rotate(-16deg);opacity:.2}100%{transform:scale(1) rotate(-6deg);opacity:1}}
+  .gift{display:none;margin-top:20px;background:var(--green);color:#fff;border-radius:16px;padding:18px;text-align:center}
+  .gift.show{display:block}
+  .gift .code{font-size:26px;font-weight:900;letter-spacing:3px;color:var(--gold2);direction:ltr}
+  .msg{display:none;margin-top:16px;border-radius:14px;padding:12px 16px;font-size:15px;line-height:1.8;text-align:center}
+  .msg.show{display:block}
+  .msg.ok{background:#eaf5ec;color:var(--green);border:1px solid var(--mint)}
+  .msg.err{background:#fdecec;color:#7a1f1f;border:1px solid #f0b4b4}
+  .rules{margin-top:20px;font-size:14.5px;line-height:2;color:#3c4f45}
+  .rules h2{margin:0 0 6px;color:var(--green);font-size:18px}
+  .rules ul{margin:0;padding-inline-start:20px}
+  .save{margin-top:16px;text-align:center;font-size:13.5px;color:#52655b;line-height:1.9}
+  .save a{color:var(--green2);font-weight:700}
+  .manual{margin-top:20px;background:#fffdf4;border:1px solid #e3dcc4;border-radius:16px;padding:16px;text-align:center}
+  .manual label{display:block;font-weight:800;color:var(--green);margin-bottom:10px}
+  .manual .row{display:flex;gap:8px}
+  .manual input{flex:1;min-width:0;padding:12px;border:1px solid #cbbd8f;border-radius:10px;font-size:16px;text-align:center;direction:ltr;text-transform:uppercase}
+  .manual button{padding:12px 18px;border:0;border-radius:10px;background:var(--green2);color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+  footer{color:#bcd8c6;text-align:center;font-size:13px;margin-top:18px;line-height:1.9}
+  footer a{color:var(--gold2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="passport">
+    <div class="cover">
+      <div class="brand">things.ae</div>
+      <div class="seal" aria-hidden="true">🪂</div>
+      <h1>جواز الهاوي</h1>
+      <p>كل عملية شراء ختم… وبعد سبعة أختام<br>خصم 20% على طلبك اللي بعده</p>
+    </div>
+    <div class="body">
+      <div class="meta">
+        <span>رقم الجواز: <b dir="ltr" id="passportId">—</b></span>
+        <span>الشرط: <b>7 مشتريات</b>، أي قطعة كانت، بدون حد أدنى</span>
+      </div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+      <div class="count" id="count">جارٍ تحميل جوازك…</div>
+      <div class="grid" id="grid"></div>
+      <div class="msg" id="msg" role="status"></div>
+      <div class="gift" id="gift">
+        <div style="font-size:22px;font-weight:900">🎉 كملت السبعة!</div>
+        <p>ارسل هالكود لنا على الخاص في إنستغرام أو واتساب، وخصمك 20% على طلبك اللي بعده</p>
+        <div class="code" id="giftCode">—</div>
+      </div>
+      <div class="manual">
+        <label for="manualCode">عندك كود ختم؟ دخله هنا</label>
+        <div class="row">
+          <input id="manualCode" placeholder="TH-XXXXXXXXXX" autocomplete="off">
+          <button id="manualBtn" type="button">اختم</button>
+        </div>
+      </div>
+      <div class="rules">
+        <h2>كيف يشتغل جوازك؟</h2>
+        <ul>
+          <li>كل طلب يوصلك معه بطاقة أو كود ختم وحيد الاستخدام.</li>
+          <li>المس البطاقة بتلفونك أو افتح الرابط، وينختم ختمك تلقائيًا.</li>
+          <li>احفظ رابط جوازك هذا، هو مفتاح أختامك.</li>
+          <li>عند الختم السابع يطلع كود خصم 20% لطلبك اللي بعده.</li>
+        </ul>
+      </div>
+      <p class="save" id="saveHint"></p>
+    </div>
+  </div>
+  <footer>جواز الهاوي من <a href="https://www.instagram.com/things.ae/" target="_blank" rel="noopener noreferrer">things.ae</a> · عملات وميداليات تذكارية ومقتنيات نادرة</footer>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG — fill these two values after creating the free
+   Supabase project (see README.md). Until then the page runs
+   in localStorage mode on the customer's own phone.
+   The anon key is safe to publish ONLY with the Row Level
+   Security policies from README.md applied.
+   ============================================================ */
+const CONFIG = {
+  SUPABASE_URL: "https://zfsmjsjtvbxhsoypnpka.supabase.co",        // e.g. "https://abcd1234.supabase.co"
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpmc21qc2p0dmJ4aHNveXBucGthIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NDAyNzcsImV4cCI6MjExMzAxNjI3N30.WXjiyvxlTE-N9XtV03klneWQIB6TPH8K4am34fGQ3sg"    // Project Settings -> API -> anon public key
+};
+
+const EMIRATES = ["🕌","🏙️","📖","🏰","⛵","⛰️","🌴"];
+const LANDMARKS = ["قصر الحصن","برج خليفة","دوار الكتاب","حصن عجمان","سفينة شراعية","جبل جيس","نخلة"];
+const TOTAL = 7;
+const params = new URLSearchParams(location.search);
+
+/* ---------- identity ---------- */
+function newId(){
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = new Uint8Array(8);
+  crypto.getRandomValues(bytes);
+  let s = "";
+  for (let i = 0; i < bytes.length; i++) s += chars[bytes[i] % chars.length];
+  return s;
+}
+let passportId = (params.get("id") || localStorage.getItem("things_passport_id") || "").toUpperCase();
+if (!passportId) passportId = newId();
+localStorage.setItem("things_passport_id", passportId);
+if (!params.get("id")) {
+  const u = new URL(location.href);
+  u.searchParams.set("id", passportId);
+  history.replaceState(null, "", u);
+}
+document.getElementById("passportId").textContent = passportId;
+document.getElementById("saveHint").innerHTML =
+  'احفظ هالرابط عندك: <a href="' + location.href.split("&stamp=")[0].split("?stamp=")[0] + '">رابط جوازك الخاص</a>';
+
+/* ---------- storage layer ---------- */
+const dbMode = !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
+const localKey = "things_passport_" + passportId;
+
+function localLoad(){
+  try { return JSON.parse(localStorage.getItem(localKey)) || { stamps: [] }; }
+  catch(e){ return { stamps: [] }; }
+}
+function localSave(state){ localStorage.setItem(localKey, JSON.stringify(state)); }
+
+async function dbFetch(path, options){
+  const res = await fetch(CONFIG.SUPABASE_URL + "/rest/v1/" + path, Object.assign({
+    headers: {
+      "apikey": CONFIG.SUPABASE_ANON_KEY,
+      "Authorization": "Bearer " + CONFIG.SUPABASE_ANON_KEY,
+      "Content-Type": "application/json"
+    }
+  }, options || {}));
+  if (!res.ok) throw new Error("db " + res.status);
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+
+/* Stamps are rows in table `stamps` (passport_id, stamp_code unique, created_at).
+   In database mode the page canNOT insert stamps directly. It calls the
+   `redeem_stamp` database function, which only accepts stamp codes Ali
+   pre-issued in the private `stamp_codes` table and marks each code used
+   exactly once — an invented ?stamp=XYZ link is rejected. See README.md. */
+async function loadStamps(){
+  if (!dbMode) return localLoad().stamps;
+  const rows = await dbFetch("stamps?passport_id=eq." + encodeURIComponent(passportId) +
+                             "&select=stamp_code,created_at&order=created_at.asc");
+  return rows.map(r => ({ code: r.stamp_code, at: r.created_at }));
+}
+
+async function redeemStamp(code){
+  if (!dbMode) {
+    const state = localLoad();
+    if (state.stamps.some(s => s.code === code)) return { ok:false, reason:"used" };
+    state.stamps.push({ code: code, at: new Date().toISOString() });
+    localSave(state);
+    return { ok:true, stamps: state.stamps };
+  }
+  try {
+    const result = await dbFetch("rpc/redeem_stamp", {
+      method: "POST",
+      body: JSON.stringify({ p_passport_id: passportId, p_code: code })
+    });
+    // result: "ok" | "used" | "invalid" | "full"
+    if (result === "ok") return { ok:true, stamps: await loadStamps() };
+    return { ok:false, reason: result || "error" };
+  } catch(e) {
+    return { ok:false, reason: "error" };
+  }
+}
+
+/* ---------- rendering ---------- */
+const grid = document.getElementById("grid");
+EMIRATES.forEach((name, i) => {
+  const d = document.createElement("div");
+  d.className = "slot"; d.id = "slot" + i;
+  d.innerHTML = '<div class="n">' + name + '</div><div class="e">' + LANDMARKS[i] + '</div><div class="d"></div>';
+  grid.appendChild(d);
+});
+const bar = document.getElementById("bar"), count = document.getElementById("count"),
+      gift = document.getElementById("gift"), msg = document.getElementById("msg");
+
+function giftCode(cycle){ return "THINGS20-" + passportId + (cycle>1 ? "-" + cycle : ""); }
+
+function render(stamps, popIndex){
+  const cycles = Math.floor(stamps.length / TOTAL);
+  const inCycle = stamps.length % TOTAL;
+  const n = (stamps.length>0 && inCycle===0) ? TOTAL : inCycle;
+  const cycleStamps = stamps.slice(stamps.length - n);
+  bar.style.width = (n / TOTAL * 100) + "%";
+  count.textContent = n + " من " + TOTAL + " أختام" + (cycles>0 ? " · جواز رقم " + (cycles + (n===TOTAL?0:1)) : "") + (n >= TOTAL ? " — اكتمل الجواز" : "");
+  EMIRATES.forEach((_, i) => {
+    const slot = document.getElementById("slot" + i);
+    const stamped = i < n;
+    slot.classList.toggle("stamped", stamped);
+    slot.classList.toggle("pop", i === (popIndex>=0 ? popIndex % TOTAL : -1));
+    slot.querySelector(".d").textContent = stamped && cycleStamps[i]
+      ? new Date(cycleStamps[i].at).toLocaleDateString("ar-AE") : "";
+  });
+  if (cycles >= 1) {
+    document.getElementById("giftCode").textContent = giftCode(cycles);
+    gift.classList.add("show");
+  } else {
+    gift.classList.remove("show");
+  }
+}
+function showMsg(text, kind){
+  msg.textContent = text;
+  msg.className = "msg show " + kind;
+}
+
+/* ---------- main ---------- */
+(async function(){
+  let stamps = [];
+  try { stamps = await loadStamps(); }
+  catch(e){ stamps = localLoad().stamps; }
+
+  const stampCode = (params.get("stamp") || "").trim().toUpperCase();
+  if (stampCode) {
+    {
+      const result = await redeemStamp(stampCode);
+      if (result.ok) {
+        const before = stamps.length;
+        stamps = result.stamps;
+        showMsg("انختم ختمك الجديد، صاروا " + (stamps.length % TOTAL || TOTAL) + " من " + TOTAL + ".", "ok");
+        render(stamps, before);
+        // strip the one-time code from the URL so a refresh/share can't replay it
+        const u = new URL(location.href);
+        u.searchParams.delete("stamp");
+        history.replaceState(null, "", u);
+        return;
+      }
+      showMsg(result.reason === "used"
+        ? "هالكود مستخدم من قبل، كل كود ختم يشتغل مرة وحدة بس."
+        : result.reason === "invalid"
+        ? "هالكود مو صحيح، تأكد إنك فتحت رابط البطاقة اللي وصلتك مع طلبك."
+        : result.reason === "full"
+        ? "جوازك مكتمل أصلًا، كود خصمك تحت. هالختم ما انحسب."
+        : "ما قدرنا نختم الحين، جرب مرة ثانية بعد شوي.", "err");
+    }
+  }
+  render(stamps, -1);
+  document.getElementById("manualBtn").addEventListener("click", async function(){
+    const code = document.getElementById("manualCode").value.trim().toUpperCase();
+    if (!code) { showMsg("دخل كود الختم أول.", "err"); return; }
+    const result = await redeemStamp(code);
+    if (result.ok) {
+      const before = stamps.length;
+      stamps = result.stamps;
+      document.getElementById("manualCode").value = "";
+      showMsg("انختم ختمك الجديد، صاروا " + (stamps.length % TOTAL || TOTAL) + " من " + TOTAL + ".", "ok");
+      render(stamps, before);
+    } else {
+      showMsg(result.reason === "used" ? "هالكود مستخدم من قبل، كل كود ختم يشتغل مرة وحدة بس."
+        : result.reason === "invalid" ? "هالكود مو صحيح، تأكد من الكود اللي وصلك."
+        : result.reason === "full" ? "جوازك مكتمل أصلًا، كود خصمك تحت."
+        : "ما قدرنا نختم الحين، جرب مرة ثانية بعد شوي.", "err");
+    }
+  });
+  if (!dbMode && !stampCode) {
+    showMsg("وضع تجريبي: الأختام تنحفظ على هالتلفون بس للحين، وما تنحسب رسميًا إلا بعد ربط قاعدة البيانات.", "err");
+  }
+})();
+</script>
+</body>
+</html>
