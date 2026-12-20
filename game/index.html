@@ -1,0 +1,815 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>لعبة ذاكرة وبطاقات للصغار</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#bfe6f7;
+    --bg-dot:#a5d8f2;
+    --ink:#173a4d;
+    --muted:#4a6b7d;
+    --panel:#ffffff;
+    --panel-ink:#173a4d;
+    --accent:#f28c28;
+    --accent-dark:#c96a0e;
+    --accent-soft:#fdeeda;
+    --good:#2eab66;
+    --p1:#2b7de0;
+    --p2:#e04a8a;
+    --shadow:rgba(23,58,77,.18);
+    --pill:#ffffff;
+    --pill-border:#173a4d;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10222f;
+      --bg-dot:#16303f;
+      --ink:#eaf6fc;
+      --muted:#a9c6d4;
+      --panel:#1b3547;
+      --panel-ink:#eaf6fc;
+      --accent-soft:#3a2c18;
+      --shadow:rgba(0,0,0,.45);
+      --pill:#1b3547;
+      --pill-border:#7fa8bc;
+    }
+  }
+  body[data-theme="animals"]{ --accent:#f28c28; --accent-dark:#c96a0e; }
+  body[data-theme="fruits"] { --accent:#e04a6b; --accent-dark:#b92e4e; }
+  body[data-theme="sea"]    { --accent:#1299b8; --accent-dark:#0b7189; }
+  body[data-theme="things"] { --accent:#7c5cd6; --accent-dark:#5a3fb0; }
+
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body{ margin:0; padding:0; }
+  body{
+    font-family:"Baloo Bhaijaan 2","Segoe UI",Tahoma,sans-serif;
+    background-color:var(--bg);
+    background-image:radial-gradient(var(--bg-dot) 3.2px, transparent 3.6px);
+    background-size:34px 34px;
+    color:var(--ink);
+    min-height:100dvh;
+    padding:14px 14px max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button{ font-family:inherit; cursor:pointer; min-height:40px; }
+  button:focus-visible{ outline:3px solid var(--accent); outline-offset:2px; }
+  .wrap{ max-width:640px; margin:0 auto; }
+
+  h1{
+    margin:2px 0 10px; text-align:center;
+    font-size:clamp(1.7rem,6vw,2.4rem); font-weight:800; line-height:1.15;
+  }
+  h1 .wave{ display:inline-block; animation:wave 2.2s ease-in-out infinite; transform-origin:70% 80%; }
+  @keyframes wave{ 0%,60%,100%{transform:rotate(0)} 10%{transform:rotate(18deg)} 25%{transform:rotate(-8deg)} 40%{transform:rotate(14deg)} }
+
+  /* mode tabs */
+  .tabs{ display:flex; gap:10px; margin-bottom:14px; }
+  .tabs button{
+    flex:1; border:3px solid var(--pill-border); border-radius:18px;
+    background:var(--pill); color:var(--ink);
+    font-size:1.15rem; font-weight:800; padding:10px 6px;
+    box-shadow:0 4px 0 var(--shadow);
+    transition:transform .12s, background .12s, color .12s;
+  }
+  .tabs button[aria-selected="true"]{
+    background:var(--accent); border-color:var(--accent-dark); color:#fff;
+    transform:translateY(2px); box-shadow:0 2px 0 var(--shadow);
+  }
+
+  /* control groups */
+  .group{ margin-bottom:10px; }
+  .group-label{ font-weight:800; font-size:.98rem; margin:0 4px 6px; color:var(--muted); }
+  .pills{ display:flex; flex-wrap:wrap; gap:8px; }
+  .pills button{
+    flex:1 1 auto; border:2.5px solid var(--pill-border); border-radius:999px;
+    background:var(--pill); color:var(--ink);
+    font-size:1.02rem; font-weight:700; padding:7px 12px;
+    box-shadow:0 3px 0 var(--shadow);
+    transition:transform .12s, background .12s, color .12s;
+    white-space:nowrap;
+  }
+  .pills button[aria-pressed="true"]{
+    background:var(--accent); border-color:var(--accent-dark); color:#fff;
+    transform:translateY(2px); box-shadow:0 1px 0 var(--shadow);
+  }
+  .two-col{ display:grid; grid-template-columns:1.5fr 1fr; gap:12px; }
+  @media (max-width:480px){ .two-col{ grid-template-columns:1fr; gap:2px; } }
+
+  /* score bar */
+  .scorebar{
+    display:flex; gap:8px; align-items:stretch; margin:14px 0 10px;
+  }
+  .stat{
+    flex:1; background:var(--panel); color:var(--panel-ink);
+    border:2.5px solid var(--pill-border); border-radius:16px;
+    text-align:center; padding:5px 4px 7px; box-shadow:0 3px 0 var(--shadow);
+  }
+  .stat .num{ display:block; font-size:1.35rem; font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
+  #theme-pills button{ flex:1 1 21%; padding:7px 4px; font-size:.98rem; }
+  .stat .lbl{ display:block; font-size:.85rem; font-weight:700; color:var(--muted); }
+  .players{ display:flex; gap:8px; margin-bottom:10px; }
+  .player{
+    flex:1; border:3px solid var(--pill-border); border-radius:16px;
+    background:var(--panel); color:var(--panel-ink);
+    text-align:center; padding:6px 4px; font-weight:800; font-size:1.05rem;
+    opacity:.55; transition:opacity .2s, transform .2s, box-shadow .2s;
+  }
+  .player .stars{ font-size:1.05rem; letter-spacing:1px; }
+  .player.turn{ opacity:1; transform:scale(1.03); }
+  .player.p1.turn{ border-color:var(--p1); box-shadow:0 0 0 3px rgba(43,125,224,.35), 0 4px 0 var(--shadow); }
+  .player.p2.turn{ border-color:var(--p2); box-shadow:0 0 0 3px rgba(224,74,138,.35), 0 4px 0 var(--shadow); }
+  .player .dot{ display:inline-block; width:12px; height:12px; border-radius:50%; margin-inline-end:6px; vertical-align:-1px; }
+  .p1 .dot{ background:var(--p1); } .p2 .dot{ background:var(--p2); }
+  .turn-msg{ text-align:center; font-weight:800; font-size:1.15rem; min-height:1.6em; margin:2px 0 8px; }
+
+  /* board */
+  .board{
+    display:grid; gap:10px; margin:0 auto;
+    perspective:900px;
+  }
+  .board.level-easy  { grid-template-columns:repeat(3,1fr); max-width:460px; }
+  .board.level-medium{ grid-template-columns:repeat(3,1fr); max-width:480px; }
+  .board.level-hard  { grid-template-columns:repeat(4,1fr); max-width:560px; }
+  @media (min-width:640px){
+    .board.level-medium{ grid-template-columns:repeat(4,1fr); max-width:560px; }
+  }
+  .card{
+    border:none; background:none; padding:0; aspect-ratio:3/3.7;
+    min-height:0;
+  }
+  .card .inner{
+    display:block;
+    position:relative; width:100%; height:100%;
+    transform-style:preserve-3d;
+    transition:transform .45s cubic-bezier(.4,.1,.3,1.25);
+  }
+  .card.flipped .inner{ transform:rotateY(180deg); }
+  .face{
+    position:absolute; inset:0; border-radius:18px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    overflow:hidden;
+  }
+  .face-down{
+    background-color:var(--accent);
+    background-image:
+      radial-gradient(rgba(255,255,255,.35) 2.6px, transparent 3px),
+      radial-gradient(rgba(255,255,255,.22) 2.6px, transparent 3px);
+    background-size:22px 22px, 22px 22px;
+    background-position:0 0, 11px 11px;
+    border:3.5px solid var(--accent-dark);
+    box-shadow:0 5px 0 var(--shadow);
+    color:#fff; font-size:clamp(1.9rem,8vw,2.7rem); font-weight:800;
+    text-shadow:0 2px 0 rgba(0,0,0,.18);
+  }
+  .card:not(.flipped):hover .face-down{ filter:brightness(1.07); }
+  .card:not(.flipped):active .inner{ transform:scale(.95); }
+  .face-up{
+    background:var(--panel); color:var(--panel-ink);
+    border:3.5px solid var(--accent);
+    box-shadow:0 5px 0 var(--shadow);
+    transform:rotateY(180deg);
+    padding:4px;
+  }
+  .face-up .pic{ font-size:clamp(2.4rem,11vw,3.6rem); line-height:1.1; }
+  .face-up .word{ font-size:clamp(.95rem,4vw,1.2rem); font-weight:800; line-height:1.15; }
+  .card.matched .face-up{
+    border-color:var(--good);
+    background:linear-gradient(180deg, var(--panel), var(--accent-soft));
+  }
+  .card.matched .inner{ animation:matchPop .55s ease; }
+  @keyframes matchPop{
+    0%{ transform:rotateY(180deg) scale(1); }
+    40%{ transform:rotateY(180deg) scale(1.14) rotate(-2deg); }
+    70%{ transform:rotateY(180deg) scale(1.05) rotate(2deg); }
+    100%{ transform:rotateY(180deg) scale(1); }
+  }
+  .card.wrong .inner{ animation:shake .4s ease; }
+  @keyframes shake{
+    0%,100%{ transform:rotateY(180deg) translateX(0); }
+    25%{ transform:rotateY(180deg) translateX(-5px); }
+    75%{ transform:rotateY(180deg) translateX(5px); }
+  }
+  .card.matched{ cursor:default; }
+  .card .check{
+    position:absolute; top:5px; inset-inline-start:7px;
+    background:var(--good); color:#fff; border-radius:50%;
+    width:24px; height:24px; font-size:.95rem; font-weight:800;
+    display:none; align-items:center; justify-content:center; line-height:1;
+  }
+  .card.matched .check{ display:flex; }
+
+  /* actions */
+  .actions{ display:flex; flex-wrap:wrap; gap:9px; margin-top:16px; }
+  .actions button{
+    flex:1 1 auto; border:3px solid var(--pill-border); border-radius:16px;
+    background:var(--pill); color:var(--ink);
+    font-size:1.08rem; font-weight:800; padding:10px 14px;
+    box-shadow:0 4px 0 var(--shadow); white-space:nowrap;
+    transition:transform .12s, opacity .12s;
+  }
+  .actions button:active{ transform:translateY(2px); box-shadow:0 2px 0 var(--shadow); }
+  .actions button.primary{ background:var(--good); border-color:#1f7a46; color:#fff; flex:1.4 1 auto; }
+  .actions button:disabled{ opacity:.45; cursor:default; }
+  .actions button[aria-pressed="false"]{ opacity:.55; }
+
+  /* flashcards */
+  .flash-area{ text-align:center; }
+  .flash-card{
+    width:min(330px,86vw); aspect-ratio:3/3.6; margin:6px auto 4px;
+    border:4px solid var(--accent); border-radius:28px;
+    background:var(--panel); color:var(--panel-ink);
+    box-shadow:0 8px 0 var(--shadow);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    padding:16px;
+  }
+  .flash-card:active{ transform:scale(.98); }
+  .flash-card .pic{ font-size:clamp(6rem,32vw,9rem); line-height:1.05; }
+  .flash-card .word{ font-size:clamp(2rem,9vw,2.8rem); font-weight:800; line-height:1.1; }
+  .flash-card .hint{ color:var(--muted); font-weight:700; font-size:1rem; }
+  .flash-card.bounce .pic{ animation:bouncePic .6s ease; }
+  @keyframes bouncePic{
+    0%{transform:scale(1)} 35%{transform:scale(1.18) rotate(-4deg)}
+    65%{transform:scale(1.05) rotate(3deg)} 100%{transform:scale(1)}
+  }
+  .flash-nav{ display:flex; gap:9px; align-items:center; justify-content:center; margin-top:14px; }
+  .flash-nav button{
+    border:3px solid var(--pill-border); border-radius:16px;
+    background:var(--pill); color:var(--ink);
+    font-size:1.1rem; font-weight:800; padding:10px 18px;
+    box-shadow:0 4px 0 var(--shadow); min-width:56px;
+  }
+  .flash-nav button:active{ transform:translateY(2px); box-shadow:0 2px 0 var(--shadow); }
+  .flash-count{ font-weight:800; font-size:1.1rem; min-width:76px; font-variant-numeric:tabular-nums; direction:ltr; unicode-bidi:embed; }
+  .dots{ display:flex; gap:6px; justify-content:center; margin-top:12px; flex-wrap:wrap; }
+  .dots span{ width:11px; height:11px; border-radius:50%; background:var(--muted); opacity:.35; }
+  .dots span.on{ background:var(--accent); opacity:1; transform:scale(1.25); }
+
+  /* win overlay */
+  .overlay{
+    position:fixed; inset:0; z-index:50;
+    background:rgba(10,30,42,.55);
+    display:none; align-items:center; justify-content:center;
+    padding:18px;
+    padding-bottom:max(18px, env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .overlay.show{ display:flex; }
+  .win-box{
+    background:var(--panel); color:var(--panel-ink);
+    border:4px solid var(--accent); border-radius:28px;
+    box-shadow:0 12px 0 rgba(0,0,0,.25);
+    max-width:420px; width:100%; text-align:center;
+    padding:26px 22px 22px; position:relative; overflow:hidden;
+    animation:winIn .45s cubic-bezier(.3,1.4,.5,1);
+  }
+  @keyframes winIn{ from{ transform:scale(.7) translateY(30px); opacity:0; } to{ transform:scale(1) translateY(0); opacity:1; } }
+  .win-box .trophy{ font-size:4.6rem; line-height:1.05; }
+  .win-box h2{ margin:4px 0 2px; font-size:2rem; font-weight:800; }
+  .win-box p{ margin:4px 0; font-size:1.15rem; font-weight:700; color:var(--muted); }
+  .win-stars{ font-size:2.6rem; letter-spacing:6px; line-height:1.2; }
+  .win-stars .off{ filter:grayscale(1); opacity:.3; }
+  .win-box .actions{ margin-top:18px; }
+  .confetti{ position:absolute; top:-14px; width:10px; height:16px; border-radius:3px; pointer-events:none;
+    animation:fall linear forwards; }
+  @keyframes fall{
+    to{ transform:translateY(480px) rotate(720deg); opacity:.15; }
+  }
+  .hidden{ display:none !important; }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  }
+</style>
+</head>
+<body data-theme="animals">
+<div class="wrap">
+  <h1>يلا نلعب! <span class="wave" aria-hidden="true">👋</span></h1>
+
+  <div class="tabs" role="tablist" aria-label="اختر اللعبة">
+    <button id="tab-memory" role="tab" aria-selected="true">🧠 لعبة الذاكرة</button>
+    <button id="tab-flash" role="tab" aria-selected="false">🃏 بطاقات التعلم</button>
+  </div>
+
+  <div class="group">
+    <p class="group-label" id="theme-label">الموضوع</p>
+    <div class="pills" id="theme-pills" role="group" aria-labelledby="theme-label"></div>
+  </div>
+
+  <!-- ===== Memory game ===== -->
+  <section id="memory-section" aria-label="لعبة الذاكرة">
+    <div class="two-col">
+      <div class="group">
+        <p class="group-label" id="level-label">المستوى</p>
+        <div class="pills" id="level-pills" role="group" aria-labelledby="level-label">
+          <button data-level="easy" aria-pressed="true">🐣 صغار</button>
+          <button data-level="medium" aria-pressed="false">🦊 متوسط</button>
+          <button data-level="hard" aria-pressed="false">🦁 كبار</button>
+        </div>
+      </div>
+      <div class="group">
+        <p class="group-label" id="players-label">اللاعبون</p>
+        <div class="pills" id="players-pills" role="group" aria-labelledby="players-label">
+          <button data-players="1" aria-pressed="true">👤 واحد</button>
+          <button data-players="2" aria-pressed="false">👥 اثنان</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="scorebar" aria-live="off">
+      <div class="stat"><span class="num" id="stat-pairs">0 / 3</span><span class="lbl">⭐ أزواج وجدتها</span></div>
+      <div class="stat"><span class="num" id="stat-moves">0</span><span class="lbl">🖐️ محاولات</span></div>
+      <div class="stat"><span class="num" id="stat-time">0:00</span><span class="lbl">⏱️ الوقت</span></div>
+    </div>
+
+    <div class="players hidden" id="players-bar">
+      <div class="player p1 turn" id="player-1"><span class="dot"></span>اللاعب الأول<br><span class="stars" id="stars-1"></span></div>
+      <div class="player p2" id="player-2"><span class="dot"></span>اللاعب الثاني<br><span class="stars" id="stars-2"></span></div>
+    </div>
+
+    <p class="turn-msg" id="turn-msg" aria-live="polite"></p>
+
+    <div class="board level-easy" id="board"></div>
+
+    <div class="actions">
+      <button class="primary" id="btn-new">🔄 لعبة جديدة</button>
+      <button id="btn-peek">👀 لمحة</button>
+      <button id="btn-sound" aria-pressed="true">🔊 الصوت</button>
+      <button id="btn-speech" aria-pressed="true">🗣️ نطق الكلمة</button>
+    </div>
+  </section>
+
+  <!-- ===== Flashcards ===== -->
+  <section id="flash-section" class="flash-area hidden" aria-label="بطاقات التعلم">
+    <button class="flash-card" id="flash-card" aria-label="بطاقة تعليمية، اضغط لسماع الكلمة">
+      <span class="pic" id="flash-pic">🦁</span>
+      <span class="word" id="flash-word">أسد</span>
+      <span class="hint">👆 اضغط عليّ لسماع الكلمة</span>
+    </button>
+    <div class="flash-nav">
+      <button id="flash-prev" aria-label="البطاقة السابقة">▶️</button>
+      <span class="flash-count" id="flash-count">1 / 10</span>
+      <button id="flash-next" aria-label="البطاقة التالية">◀️</button>
+      <button id="flash-shuffle">🔀 اخلط</button>
+    </div>
+    <div class="dots" id="flash-dots" aria-hidden="true"></div>
+  </section>
+</div>
+
+<!-- ===== Win overlay ===== -->
+<div class="overlay" id="win-overlay" role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <div class="win-box" id="win-box">
+    <div class="trophy" aria-hidden="true">🏆</div>
+    <h2 id="win-title">أحسنت! 🎉</h2>
+    <div class="win-stars" id="win-stars" aria-hidden="true"></div>
+    <p id="win-detail"></p>
+    <div class="actions">
+      <button class="primary" id="btn-again">🔄 العب مرة ثانية</button>
+      <button id="btn-harder">⬆️ مستوى أصعب</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var THEMES = {
+    animals: { label:"حيوانات", icon:"🦁", items:[
+      ["🦁","أسد"],["🐘","فيل"],["🦒","زرافة"],["🐰","أرنب"],["🦊","ثعلب"],
+      ["🐼","باندا"],["🦉","بومة"],["🐢","سلحفاة"],["🦋","فراشة"],["🐴","حصان"]
+    ]},
+    fruits: { label:"فواكه", icon:"🍎", items:[
+      ["🍎","تفاح"],["🍌","موز"],["🍇","عنب"],["🍓","فراولة"],["🍊","برتقال"],
+      ["🍉","بطيخ"],["🍍","أناناس"],["🥭","مانجو"],["🍐","كمثرى"],["🍒","كرز"]
+    ]},
+    sea: { label:"البحر", icon:"🐬", items:[
+      ["🐬","دولفين"],["🐙","أخطبوط"],["🦀","سلطعون"],["🐠","سمكة"],["🦈","قرش"],
+      ["🐳","حوت"],["🐚","صدفة"],["🦑","حبار"],["🐡","سمكة منتفخة"],["⭐","نجمة البحر"]
+    ]},
+    things: { label:"أشياء", icon:"🚀", items:[
+      ["🚗","سيارة"],["✈️","طائرة"],["🚀","صاروخ"],["🚂","قطار"],["⛵","قارب"],
+      ["🚲","دراجة"],["🎈","بالون"],["🏠","بيت"],["🌳","شجرة"],["☀️","شمس"]
+    ]}
+  };
+  var LEVELS = {
+    easy:   { pairs:3, preview:4000, flipBack:1200 },
+    medium: { pairs:6, preview:3500, flipBack:1000 },
+    hard:   { pairs:8, preview:3000, flipBack:900 }
+  };
+  var LEVEL_ORDER = ["easy","medium","hard"];
+  var PRAISE = ["أحسنت! 🎉","رائع! 🌟","ممتاز! 👏","برافو! 🎊","عبقري! 🧠"];
+
+  var state = {
+    theme:"animals", level:"easy", players:1,
+    deck:[], open:[], lock:true, matched:0, moves:0,
+    turn:1, scores:{1:0,2:0}, peeks:1,
+    seconds:0, timer:null, gameId:0, started:false,
+    sound:true, speech:true, mode:"memory"
+  };
+
+  var $ = function(id){ return document.getElementById(id); };
+  var boardEl=$("board"), msgEl=$("turn-msg");
+
+  /* ---------- sound (synthesised, no files) ---------- */
+  var audioCtx=null;
+  function ensureAudio(){
+    if(!audioCtx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(AC) audioCtx = new AC();
+    }
+    if(audioCtx && audioCtx.state==="suspended") audioCtx.resume();
+  }
+  function tone(freq, dur, delay, type, vol){
+    if(!state.sound || !audioCtx) return;
+    var t = audioCtx.currentTime + (delay||0);
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type||"triangle"; o.frequency.setValueAtTime(freq,t);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol||0.16,t+0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o.stop(t+dur+0.05);
+  }
+  function sndFlip(){ tone(520,.09,0,"triangle",.10); tone(760,.08,.05,"triangle",.07); }
+  function sndMatch(){ [523,659,784,1047].forEach(function(f,i){ tone(f,.22,i*.09,"triangle",.15); }); }
+  function sndWrong(){ tone(240,.18,0,"sine",.10); tone(196,.22,.13,"sine",.10); }
+  function sndWin(){ [523,659,784,1047,784,1047,1319].forEach(function(f,i){ tone(f,.3,i*.13,"triangle",.16); }); }
+  function sndClick(){ tone(660,.07,0,"triangle",.08); }
+
+  function speak(word){
+    if(!state.speech || !("speechSynthesis" in window)) return;
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(word);
+      u.lang = "ar-SA"; u.rate = 0.82; u.pitch = 1.1;
+      var voices = window.speechSynthesis.getVoices();
+      for(var i=0;i<voices.length;i++){
+        if(voices[i].lang && voices[i].lang.toLowerCase().indexOf("ar")===0){ u.voice=voices[i]; break; }
+      }
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  if("speechSynthesis" in window) window.speechSynthesis.getVoices();
+
+  /* ---------- helpers ---------- */
+  function shuffle(arr){
+    for(var i=arr.length-1;i>0;i--){
+      var j=Math.floor(Math.random()*(i+1)), t=arr[i]; arr[i]=arr[j]; arr[j]=t;
+    }
+    return arr;
+  }
+  function fmtTime(s){
+    var m=Math.floor(s/60), r=s%60;
+    return m+":"+(r<10?"0":"")+r;
+  }
+  function starsFor(player){
+    var n=state.scores[player], out="";
+    for(var i=0;i<n;i++) out+="⭐";
+    return out || "—";
+  }
+
+  function updateStats(){
+    var total=LEVELS[state.level].pairs;
+    $("stat-pairs").textContent = state.matched+" / "+total;
+    $("stat-moves").textContent = state.moves;
+    $("stat-time").textContent = fmtTime(state.seconds);
+    if(state.players===2){
+      $("stars-1").textContent = starsFor(1);
+      $("stars-2").textContent = starsFor(2);
+      $("player-1").classList.toggle("turn", state.turn===1);
+      $("player-2").classList.toggle("turn", state.turn===2);
+    }
+  }
+  function setMsg(t){ msgEl.textContent=t; }
+
+  /* ---------- memory game ---------- */
+  function newGame(){
+    state.gameId++;
+    var gid=state.gameId;
+    clearInterval(state.timer); state.timer=null;
+    state.open=[]; state.lock=true; state.matched=0; state.moves=0;
+    state.turn=1; state.scores={1:0,2:0}; state.peeks=1;
+    state.seconds=0; state.started=false;
+    $("win-overlay").classList.remove("show");
+    $("btn-peek").disabled=false;
+    $("btn-peek").textContent="👀 لمحة (1)";
+    $("players-bar").classList.toggle("hidden", state.players!==2);
+
+    var lvl=LEVELS[state.level];
+    var items=shuffle(THEMES[state.theme].items.slice()).slice(0,lvl.pairs);
+    state.deck=shuffle(items.concat(items).map(function(it,idx){
+      return { pic:it[0], word:it[1], id:idx };
+    }));
+
+    boardEl.className="board level-"+state.level;
+    boardEl.innerHTML="";
+    state.deck.forEach(function(cardData, idx){
+      var btn=document.createElement("button");
+      btn.className="card flipped";
+      btn.type="button";
+      btn.setAttribute("aria-label","بطاقة "+cardData.word);
+      btn.innerHTML=
+        '<span class="inner">'+
+          '<span class="face face-down" aria-hidden="true">؟</span>'+
+          '<span class="face face-up"><span class="check" aria-hidden="true">✓</span>'+
+          '<span class="pic" aria-hidden="true">'+cardData.pic+'</span>'+
+          '<span class="word">'+cardData.word+'</span></span>'+
+        '</span>';
+      btn.addEventListener("click",function(){ onCard(btn,cardData,idx); });
+      boardEl.appendChild(btn);
+    });
+    updateStats();
+
+    var secs=Math.round(lvl.preview/1000);
+    setMsg("👀 احفظ أماكن البطاقات… "+secs);
+    var countdown=setInterval(function(){
+      if(gid!==state.gameId){ clearInterval(countdown); return; }
+      secs--;
+      if(secs>0) setMsg("👀 احفظ أماكن البطاقات… "+secs);
+    },1000);
+
+    setTimeout(function(){
+      if(gid!==state.gameId) return;
+      clearInterval(countdown);
+      var cards=boardEl.querySelectorAll(".card");
+      cards.forEach(function(c){
+        c.classList.remove("flipped");
+        c.setAttribute("aria-label","بطاقة مقلوبة، اضغط لقلبها");
+      });
+      state.lock=false;
+      setMsg(state.players===2 ? "دور اللاعب الأول 🔵" : "يلا، وين الأزواج؟ 🤔");
+    }, lvl.preview);
+  }
+
+  function startTimer(){
+    if(state.started) return;
+    state.started=true;
+    var gid=state.gameId;
+    state.timer=setInterval(function(){
+      if(gid!==state.gameId){ clearInterval(state.timer); return; }
+      state.seconds++;
+      $("stat-time").textContent=fmtTime(state.seconds);
+    },1000);
+  }
+
+  function onCard(btn, data, idx){
+    ensureAudio();
+    if(state.lock) return;
+    if(btn.classList.contains("flipped")) return;
+    startTimer();
+    btn.classList.add("flipped");
+    btn.setAttribute("aria-label","بطاقة "+data.word);
+    sndFlip();
+    state.open.push({btn:btn,data:data,idx:idx});
+    if(state.open.length<2) return;
+
+    state.moves++;
+    var a=state.open[0], b=state.open[1];
+    state.open=[];
+
+    if(a.data.word===b.data.word){
+      a.btn.classList.add("matched"); b.btn.classList.add("matched");
+      a.btn.setAttribute("aria-label","وجدت زوج "+a.data.word);
+      b.btn.setAttribute("aria-label","وجدت زوج "+b.data.word);
+      state.matched++;
+      if(state.players===2) state.scores[state.turn]++;
+      sndMatch();
+      speak(a.data.word);
+      var praise=PRAISE[Math.floor(Math.random()*PRAISE.length)];
+      setMsg(praise+" هذا "+a.data.pic+" "+a.data.word);
+      updateStats();
+      if(state.matched===LEVELS[state.level].pairs){
+        state.lock=true;
+        clearInterval(state.timer);
+        setTimeout(winGame, 750);
+      }
+    } else {
+      state.lock=true;
+      a.btn.classList.add("wrong"); b.btn.classList.add("wrong");
+      sndWrong();
+      var gid=state.gameId;
+      setTimeout(function(){
+        if(gid!==state.gameId) return;
+        [a,b].forEach(function(c){
+          c.btn.classList.remove("flipped","wrong");
+          c.btn.setAttribute("aria-label","بطاقة مقلوبة، اضغط لقلبها");
+        });
+        state.lock=false;
+        if(state.players===2){
+          state.turn = state.turn===1 ? 2 : 1;
+          setMsg(state.turn===1 ? "دور اللاعب الأول 🔵" : "دور اللاعب الثاني 🩷");
+        } else {
+          setMsg("حاول مرة ثانية، تقدر! 💪");
+        }
+        updateStats();
+      }, LEVELS[state.level].flipBack);
+      updateStats();
+    }
+  }
+
+  function winGame(){
+    sndWin();
+    var total=LEVELS[state.level].pairs;
+    var title, detail, starCount;
+    if(state.players===2){
+      if(state.scores[1]===state.scores[2]){
+        title="تعادل! 🤝";
+        detail="اللاعبان وجدا "+state.scores[1]+" أزواج لكل واحد، في "+fmtTime(state.seconds);
+      } else {
+        var winner=state.scores[1]>state.scores[2] ? "الأول 🔵" : "الثاني 🩷";
+        title="فاز اللاعب "+winner+" 🎉";
+        detail="النتيجة "+state.scores[1]+" مقابل "+state.scores[2]+"، في "+fmtTime(state.seconds);
+      }
+      starCount=3;
+    } else {
+      title="أحسنت! وجدت كل الأزواج 🎉";
+      detail="خلصتها في "+state.moves+" محاولة ووقت "+fmtTime(state.seconds);
+      starCount = state.moves<=Math.ceil(total*1.7) ? 3 : (state.moves<=Math.ceil(total*2.6) ? 2 : 1);
+    }
+    $("win-title").textContent=title;
+    $("win-detail").textContent=detail;
+    var stars="";
+    for(var i=0;i<3;i++) stars += i<starCount ? "⭐" : '<span class="off">⭐</span>';
+    $("win-stars").innerHTML=stars;
+    $("btn-harder").style.display = state.level==="hard" ? "none" : "";
+    $("win-overlay").classList.add("show");
+    confetti();
+    speak(state.players===2 ? title.replace(/[^\u0600-\u06FF ]/g,"") : "أحسنت، وجدت كل الأزواج");
+  }
+
+  function confetti(){
+    var box=$("win-box");
+    box.querySelectorAll(".confetti").forEach(function(c){ c.remove(); });
+    var colors=["#f28c28","#e04a8a","#2b7de0","#2eab66","#f5c518","#7c5cd6"];
+    for(var i=0;i<46;i++){
+      var p=document.createElement("span");
+      p.className="confetti";
+      p.style.left=(Math.random()*100)+"%";
+      p.style.background=colors[i%colors.length];
+      p.style.animationDuration=(1.6+Math.random()*1.6)+"s";
+      p.style.animationDelay=(Math.random()*0.7)+"s";
+      if(i%3===0) p.style.borderRadius="50%";
+      box.appendChild(p);
+    }
+  }
+
+  /* ---------- flashcards ---------- */
+  var flash={ order:[], idx:0 };
+  function resetFlash(keepOrder){
+    var items=THEMES[state.theme].items;
+    if(!keepOrder) flash.order=items.map(function(_,i){ return i; });
+    flash.idx=0;
+    renderFlash();
+  }
+  function renderFlash(){
+    var items=THEMES[state.theme].items;
+    var item=items[flash.order[flash.idx]];
+    $("flash-pic").textContent=item[0];
+    $("flash-word").textContent=item[1];
+    $("flash-count").textContent=(flash.idx+1)+" / "+items.length;
+    $("flash-card").setAttribute("aria-label","بطاقة "+item[1]+"، اضغط لسماع الكلمة");
+    var dots=$("flash-dots");
+    dots.innerHTML="";
+    items.forEach(function(_,i){
+      var d=document.createElement("span");
+      if(i===flash.idx) d.className="on";
+      dots.appendChild(d);
+    });
+  }
+  function flashStep(dir){
+    ensureAudio(); sndClick();
+    var n=THEMES[state.theme].items.length;
+    flash.idx=(flash.idx+dir+n)%n;
+    renderFlash();
+    speakFlash();
+  }
+  function speakFlash(){
+    var item=THEMES[state.theme].items[flash.order[flash.idx]];
+    speak(item[1]);
+    var card=$("flash-card");
+    card.classList.remove("bounce");
+    void card.offsetWidth;
+    card.classList.add("bounce");
+  }
+
+  /* ---------- controls ---------- */
+  function buildThemePills(){
+    var wrap=$("theme-pills");
+    wrap.innerHTML="";
+    Object.keys(THEMES).forEach(function(key){
+      var b=document.createElement("button");
+      b.textContent=THEMES[key].icon+" "+THEMES[key].label;
+      b.setAttribute("aria-pressed", key===state.theme ? "true":"false");
+      b.addEventListener("click",function(){
+        ensureAudio(); sndClick();
+        state.theme=key;
+        document.body.setAttribute("data-theme",key);
+        wrap.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+        b.setAttribute("aria-pressed","true");
+        resetFlash(false);
+        newGame();
+      });
+      wrap.appendChild(b);
+    });
+  }
+  function wirePills(containerId, attr, apply){
+    var wrap=$(containerId);
+    wrap.querySelectorAll("button").forEach(function(b){
+      b.addEventListener("click",function(){
+        ensureAudio(); sndClick();
+        wrap.querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed","false"); });
+        b.setAttribute("aria-pressed","true");
+        apply(b.getAttribute(attr));
+      });
+    });
+  }
+  function setLevel(level){
+    state.level=level;
+    $("level-pills").querySelectorAll("button").forEach(function(x){
+      x.setAttribute("aria-pressed", x.getAttribute("data-level")===level ? "true":"false");
+    });
+    newGame();
+  }
+
+  function setMode(mode){
+    state.mode=mode;
+    $("tab-memory").setAttribute("aria-selected", mode==="memory" ? "true":"false");
+    $("tab-flash").setAttribute("aria-selected", mode==="flash" ? "true":"false");
+    $("memory-section").classList.toggle("hidden", mode!=="memory");
+    $("flash-section").classList.toggle("hidden", mode!=="flash");
+  }
+
+  $("tab-memory").addEventListener("click",function(){ ensureAudio(); sndClick(); setMode("memory"); });
+  $("tab-flash").addEventListener("click",function(){ ensureAudio(); sndClick(); setMode("flash"); });
+
+  $("btn-new").addEventListener("click",function(){ ensureAudio(); sndClick(); newGame(); });
+  $("btn-again").addEventListener("click",function(){ ensureAudio(); sndClick(); newGame(); });
+  $("btn-harder").addEventListener("click",function(){
+    ensureAudio(); sndClick();
+    var i=LEVEL_ORDER.indexOf(state.level);
+    if(i<LEVEL_ORDER.length-1) setLevel(LEVEL_ORDER[i+1]);
+  });
+  $("btn-peek").addEventListener("click",function(){
+    ensureAudio();
+    if(state.lock || state.peeks<=0) return;
+    sndClick();
+    state.peeks--;
+    this.disabled=true;
+    this.textContent="👀 لمحة (0)";
+    state.lock=true;
+    var gid=state.gameId;
+    var hidden=[];
+    boardEl.querySelectorAll(".card:not(.flipped)").forEach(function(c){
+      c.classList.add("flipped"); hidden.push(c);
+    });
+    setMsg("👀 شوف بسرعة واحفظ!");
+    setTimeout(function(){
+      if(gid!==state.gameId) return;
+      hidden.forEach(function(c){ c.classList.remove("flipped"); });
+      state.lock=false;
+      setMsg(state.players===2
+        ? (state.turn===1 ? "دور اللاعب الأول 🔵" : "دور اللاعب الثاني 🩷")
+        : "يلا، وين الأزواج؟ 🤔");
+    },1600);
+  });
+  $("btn-sound").addEventListener("click",function(){
+    state.sound=!state.sound;
+    this.setAttribute("aria-pressed", state.sound ? "true":"false");
+    this.textContent = state.sound ? "🔊 الصوت" : "🔇 الصوت";
+    if(state.sound){ ensureAudio(); sndClick(); }
+  });
+  $("btn-speech").addEventListener("click",function(){
+    state.speech=!state.speech;
+    this.setAttribute("aria-pressed", state.speech ? "true":"false");
+    if(!state.speech && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    if(state.speech) speak("مرحبا");
+  });
+
+  $("flash-card").addEventListener("click",function(){ ensureAudio(); speakFlash(); });
+  $("flash-next").addEventListener("click",function(){ flashStep(1); });
+  $("flash-prev").addEventListener("click",function(){ flashStep(-1); });
+  $("flash-shuffle").addEventListener("click",function(){
+    ensureAudio(); sndClick();
+    flash.order=shuffle(THEMES[state.theme].items.map(function(_,i){ return i; }));
+    flash.idx=0;
+    renderFlash();
+    speakFlash();
+  });
+
+  wirePills("level-pills","data-level",function(v){ state.level=v; newGame(); });
+  wirePills("players-pills","data-players",function(v){ state.players=parseInt(v,10); newGame(); });
+
+  buildThemePills();
+  resetFlash(false);
+  newGame();
+})();
+</script>
+</body>
+</html>
