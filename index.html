@@ -1,374 +1,105 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="description" content="شكراً لشرائك من things.ae — عملات وميداليات تذكارية ومقتنيات نادرة، توصيل لكل الإمارات." />
-    <link rel="icon" href="data:," />
-    <title>شكراً لك · things.ae</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        --bg: #0c0a08;
-        --bg-2: #14100b;
-        --panel: #171310;
-        --ink: #f3ead9;
-        --muted: #b8ab93;
-        --faint: #8a7d67;
-        --gold: #c9a45c;
-        --gold-bright: #e8c987;
-        --gold-deep: #9a7a3c;
-        --line: rgba(201, 164, 92, 0.28);
-        --line-soft: rgba(201, 164, 92, 0.14);
-      }
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="things.ae — مسكوكات وميداليات تذكارية ومقتنيات نادرة من الإمارات والعالم، توصيل لكل الإمارات." />
+<link rel="icon" href="data:," />
+<title>things.ae · روابطنا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0a2e23; --bg2:#06231a; --panel:rgba(255,255,255,.045);
+    --ink:#f4ecd9; --muted:#c9bfa5; --gold:#c9a45c; --gold2:#e8c987;
+    --line:rgba(201,164,92,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100dvh;color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+    background:
+      radial-gradient(120% 60% at 50% -10%,rgba(201,164,92,.18),transparent 55%),
+      linear-gradient(180deg,var(--bg),var(--bg2) 70%);
+    padding:28px 18px 40px;
+  }
+  main{max-width:520px;margin:0 auto;text-align:center}
+  .umbrella{font-size:44px;line-height:1;color:var(--gold2)}
+  h1{font-family:Amiri,serif;font-size:44px;margin:8px 0 2px;letter-spacing:.5px}
+  .tag{color:var(--muted);font-size:17px;line-height:1.9;margin:6px 0 4px}
+  .since{color:var(--gold2);font-size:14px;margin-bottom:26px}
+  a.btn{
+    display:block;text-decoration:none;color:var(--ink);
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    padding:17px 20px;margin:12px 0;font-size:18px;font-weight:600;
+    transition:transform .15s ease,border-color .15s ease,background .15s ease;
+  }
+  a.btn:hover,a.btn:active{transform:translateY(-1px);border-color:var(--gold2);background:rgba(255,255,255,.07)}
+  a.btn small{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:4px;line-height:1.7}
+  a.btn.primary{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1d1503;border-color:transparent}
+  a.btn.primary small{color:#4a3a12}
+  h2{font-family:Amiri,serif;font-size:26px;color:var(--gold2);margin:34px 0 6px}
+  .piece{display:flex;justify-content:space-between;align-items:center;gap:14px;text-align:right}
+  .price{color:var(--gold2);font-weight:700;white-space:nowrap}
+  .info{
+    border:1px solid var(--line);border-radius:18px;background:var(--panel);
+    padding:18px 20px;margin:12px 0;text-align:right;line-height:2.1;font-size:16px;color:var(--muted)
+  }
+  .info b{color:var(--ink)}
+  footer{margin-top:36px;color:var(--muted);font-size:14px;line-height:2}
+  footer a{color:var(--gold2);text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <div class="umbrella">☂</div>
+  <h1>things.ae</h1>
+  <p class="tag">مسكوكات وميداليات تذكارية ومقتنيات نادرة<br/>من الإمارات والعالم، ولكل قطعة قصة تستحق أن تُروى</p>
+  <p class="since">منذ 2020 · توصيل لكل الإمارات</p>
 
-      * { box-sizing: border-box; }
+  <a class="btn primary" href="https://wa.me/971563008000">للطلب والاستفسار على واتساب
+    <small>راسلنا وبنرد عليك</small></a>
 
-      html, body { margin: 0; padding: 0; }
+  <a class="btn" href="https://ig.me/m/things.ae">للطلب على خاص إنستغرام
+    <small>راسلنا على إنستغرام وبنرد عليك</small></a>
 
-      body {
-        min-height: 100dvh;
-        background:
-          radial-gradient(120% 70% at 50% -10%, rgba(201, 164, 92, 0.16), transparent 55%),
-          radial-gradient(90% 60% at 50% 115%, rgba(154, 122, 60, 0.12), transparent 60%),
-          linear-gradient(180deg, var(--bg-2), var(--bg) 55%);
-        color: var(--ink);
-        font-family: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
-        -webkit-font-smoothing: antialiased;
-        text-rendering: optimizeLegibility;
-        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
-        overflow-x: hidden;
-      }
+  <a class="btn" href="https://www.instagram.com/things.ae/">حسابنا على إنستغرام
+    <small>@things.ae — أحدث القطع والريلز</small></a>
 
-      /* faint engraved rings, echoing a struck coin — pure decoration */
-      .rings {
-        position: fixed;
-        inset: 0;
-        pointer-events: none;
-        overflow: hidden;
-      }
-      .rings::before,
-      .rings::after {
-        content: "";
-        position: absolute;
-        left: 50%;
-        border-radius: 50%;
-        border: 1px solid var(--line-soft);
-        transform: translateX(-50%);
-      }
-      .rings::before {
-        width: min(150vw, 880px);
-        height: min(150vw, 880px);
-        top: -52%;
-        box-shadow:
-          0 0 0 42px transparent,
-          inset 0 0 0 1px transparent;
-        outline: 1px solid rgba(201, 164, 92, 0.07);
-        outline-offset: 42px;
-      }
-      .rings::after {
-        width: min(190vw, 1120px);
-        height: min(190vw, 1120px);
-        top: -78%;
-        border-color: rgba(201, 164, 92, 0.08);
-      }
+  <a class="btn" href="https://www.tiktok.com/@things.ae8">حسابنا على تيك توك
+    <small>@things.ae8</small></a>
 
-      main {
-        position: relative;
-        min-height: 100dvh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: clamp(20px, 5vw, 48px) clamp(16px, 5vw, 40px);
-      }
+  <a class="btn" href="https://siin.app.link/MbT5m8ikV8b">حسابنا على سين
+    <small>تابعنا على منصة سين</small></a>
 
-      .card {
-        position: relative;
-        width: 100%;
-        max-width: 560px;
-        text-align: center;
-        padding: clamp(34px, 6vw, 48px) clamp(24px, 7vw, 56px) clamp(30px, 5vw, 40px);
-        background: linear-gradient(180deg, rgba(255, 248, 232, 0.035), rgba(255, 248, 232, 0.012));
-        border: 1px solid var(--line);
-        border-radius: 6px;
-        box-shadow:
-          0 30px 80px rgba(0, 0, 0, 0.55),
-          inset 0 1px 0 rgba(232, 201, 135, 0.12);
-      }
-      /* inner hairline frame, like a certificate border */
-      .card::before {
-        content: "";
-        position: absolute;
-        inset: 10px;
-        border: 1px solid var(--line-soft);
-        border-radius: 3px;
-        pointer-events: none;
-      }
-      /* corner ticks */
-      .corner {
-        position: absolute;
-        width: 18px;
-        height: 18px;
-        border-color: var(--gold);
-        border-style: solid;
-        border-width: 0;
-        opacity: 0.9;
-        pointer-events: none;
-      }
-      .corner.tl { top: -1px; inset-inline-start: -1px; border-top-width: 2px; border-inline-start-width: 2px; }
-      .corner.tr { top: -1px; inset-inline-end: -1px; border-top-width: 2px; border-inline-end-width: 2px; }
-      .corner.bl { bottom: -1px; inset-inline-start: -1px; border-bottom-width: 2px; border-inline-start-width: 2px; }
-      .corner.br { bottom: -1px; inset-inline-end: -1px; border-bottom-width: 2px; border-inline-end-width: 2px; }
+  <h2>قطع مميزة متوفرة</h2>
 
-      .brand {
-        direction: ltr;
-        font-family: "Amiri", serif;
-        font-size: clamp(26px, 6vw, 32px);
-        letter-spacing: 0.14em;
-        color: var(--gold-bright);
-        margin: 0;
-        font-weight: 700;
-      }
-      .brand .dot { color: var(--gold); }
+  <a class="btn piece" href="https://www.instagram.com/p/CY3VoUBpPsy/">
+    <span>مسكوكة تشاد على شكل غطاء كولا<small>فضة خالصة، وجه بعلم الإمارات ووجه بمعالمها، إصدار محدود</small></span>
+    <span class="price">350 درهم</span></a>
 
-      .since {
-        margin: 10px 0 0;
-        font-size: 13px;
-        font-weight: 400;
-        letter-spacing: 0.06em;
-        color: var(--faint);
-      }
+  <a class="btn piece" href="https://www.instagram.com/p/Dg-aEndDmBA/">
+    <span>سايكلون ماغنوم — سابق ولاحق<small>إصدار Tomica Unlimited بعلبتها الأصلية</small></span>
+    <span class="price">100 درهم</span></a>
 
-      /* medallion */
-      .medallion {
-        position: relative;
-        width: 104px;
-        height: 104px;
-        margin: clamp(22px, 5vw, 32px) auto 0;
-      }
-      .medallion .spin {
-        position: absolute;
-        inset: 0;
-        border-radius: 50%;
-        border: 1px dashed rgba(201, 164, 92, 0.55);
-        animation: turn 60s linear infinite;
-      }
-      .medallion .face {
-        position: absolute;
-        inset: 9px;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        background:
-          radial-gradient(circle at 32% 28%, rgba(232, 201, 135, 0.28), transparent 55%),
-          radial-gradient(circle at 50% 50%, #241c12, #16110b 72%);
-        border: 1px solid var(--gold-deep);
-        box-shadow:
-          inset 0 0 0 4px rgba(12, 10, 8, 0.55),
-          inset 0 0 0 5px rgba(201, 164, 92, 0.35),
-          0 14px 34px rgba(0, 0, 0, 0.5);
-      }
-      .medallion .face span {
-        font-family: "Amiri", serif;
-        font-size: 30px;
-        font-weight: 700;
-        line-height: 1;
-        color: var(--gold-bright);
-        padding-bottom: 4px;
-      }
-      @keyframes turn { to { transform: rotate(360deg); } }
+  <a class="btn piece" href="https://www.instagram.com/p/Dg-aJ0HDmKl/">
+    <span>بلاك سيبر — سابق ولاحق<small>إصدار Tomica Unlimited بعلبتها الأصلية</small></span>
+    <span class="price">100 درهم</span></a>
 
-      h1 {
-        font-family: "Amiri", serif;
-        font-weight: 700;
-        font-size: clamp(38px, 10vw, 54px);
-        line-height: 1.25;
-        margin: clamp(18px, 4vw, 26px) 0 0;
-        color: var(--ink);
-      }
-      h1 .gold { color: var(--gold-bright); }
+  <h2>التوصيل والدفع</h2>
+  <div class="info">
+    <b>التوصيل:</b> داخل الإمارات 25 درهم، والشحن الدولي بالاتفاق.<br/>
+    <b>الدفع:</b> تحويل بنكي أو كاش عند الاستلام.<br/>
+    <b>الطلب:</b> على الخاص، ونأكد لك توفر القطعة قبل أي دفع.
+  </div>
 
-      .message {
-        margin: 18px auto 0;
-        max-width: 42ch;
-        font-size: clamp(16px, 4.2vw, 18px);
-        font-weight: 300;
-        line-height: 1.95;
-        color: var(--muted);
-      }
-      .message strong {
-        font-weight: 500;
-        color: var(--ink);
-      }
-
-      .divider {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        margin: clamp(22px, 5vw, 30px) auto 0;
-        max-width: 320px;
-        color: var(--gold);
-      }
-      .divider::before,
-      .divider::after {
-        content: "";
-        flex: 1;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, var(--line), transparent);
-      }
-      .divider .diamond {
-        width: 7px;
-        height: 7px;
-        background: var(--gold);
-        transform: rotate(45deg);
-        flex: none;
-      }
-
-      .craft {
-        margin: 22px 0 0;
-        font-size: clamp(15px, 4vw, 17px);
-        font-weight: 500;
-        line-height: 1.8;
-        color: var(--ink);
-      }
-      .delivery {
-        margin: 6px 0 0;
-        font-size: 14px;
-        font-weight: 300;
-        color: var(--faint);
-        line-height: 1.8;
-      }
-
-      .follow {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 10px;
-        width: 100%;
-        max-width: 380px;
-        min-height: 58px;
-        margin: clamp(24px, 5vw, 32px) auto 0;
-        padding: 13px 20px;
-        border-radius: 999px;
-        text-decoration: none;
-        color: #1c1508;
-        background: linear-gradient(180deg, var(--gold-bright), var(--gold) 55%, var(--gold-deep));
-        box-shadow:
-          0 16px 38px rgba(154, 122, 60, 0.32),
-          inset 0 1px 0 rgba(255, 252, 240, 0.65),
-          inset 0 -1px 0 rgba(90, 66, 24, 0.45);
-        transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
-        -webkit-tap-highlight-color: transparent;
-      }
-      .follow:hover {
-        filter: brightness(1.05);
-        box-shadow:
-          0 20px 44px rgba(154, 122, 60, 0.4),
-          inset 0 1px 0 rgba(255, 252, 240, 0.65),
-          inset 0 -1px 0 rgba(90, 66, 24, 0.45);
-      }
-      .follow:active { transform: scale(0.985); }
-      .follow:focus-visible {
-        outline: 2px solid var(--gold-bright);
-        outline-offset: 4px;
-      }
-      .follow svg {
-        width: 24px;
-        height: 24px;
-        flex: none;
-      }
-      .follow .label {
-        font-size: clamp(15.5px, 4.4vw, 18px);
-        font-weight: 600;
-        line-height: 1.3;
-        white-space: nowrap;
-      }
-      .follow .handle {
-        direction: ltr;
-        font-size: clamp(12.5px, 3.6vw, 14px);
-        font-weight: 500;
-        opacity: 0.72;
-        letter-spacing: 0.02em;
-        white-space: nowrap;
-      }
-
-      .note {
-        margin: 18px auto 0;
-        max-width: 38ch;
-        font-size: 13.5px;
-        font-weight: 300;
-        line-height: 1.85;
-        color: var(--faint);
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .medallion .spin { animation: none; }
-        .follow { transition: none; }
-      }
-
-      @media (max-height: 640px) {
-        .medallion { width: 92px; height: 92px; margin-top: 22px; }
-        .medallion .face span { font-size: 24px; }
-        h1 { font-size: clamp(32px, 9vw, 42px); margin-top: 18px; }
-        .card { padding-top: 32px; padding-bottom: 30px; }
-      }
-    </style>
-  </head>
-  <body>
-    <div class="rings" aria-hidden="true"></div>
-
-    <main>
-      <section class="card" aria-label="رسالة شكر من things.ae">
-        <span class="corner tl" aria-hidden="true"></span>
-        <span class="corner tr" aria-hidden="true"></span>
-        <span class="corner bl" aria-hidden="true"></span>
-        <span class="corner br" aria-hidden="true"></span>
-
-        <p class="brand">things<span class="dot">.</span>ae</p>
-        <p class="since">منذ 2020</p>
-
-        <div class="medallion" aria-hidden="true">
-          <div class="spin"></div>
-          <div class="face"><span>شكراً</span></div>
-        </div>
-
-        <h1>شكراً <span class="gold">لثقتك</span></h1>
-
-        <p class="message">
-          سعداء أن قطعة من مجموعتنا أصبحت الآن جزءاً من مجموعتك.
-          كل قطعة نختارها تحمل <strong>قصة وتاريخاً</strong>، ونتمنى أن تجد
-          عندك المكان الذي تستحقه، وأن تبقى شاهدة على لحظة جميلة.
-        </p>
-
-        <div class="divider" aria-hidden="true"><span class="diamond"></span></div>
-
-        <p class="craft">عملات وميداليات تذكارية ومقتنيات نادرة</p>
-        <p class="delivery">توصيل لكل الإمارات</p>
-
-        <a
-          class="follow"
-          href="https://www.instagram.com/things.ae/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="تابعنا على إنستغرام، حساب things.ae"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="5.2" />
-            <circle cx="12" cy="12" r="4.1" />
-            <circle cx="17.35" cy="6.65" r="0.6" fill="currentColor" stroke="none" />
-          </svg>
-          <span class="label">تابعنا على إنستغرام</span>
-          <span class="handle">@things.ae</span>
-        </a>
-
-        <p class="note">تابعنا لاكتشاف القطع الجديدة والإصدارات النادرة أولاً بأول.</p>
-      </section>
-    </main>
-  </body>
+  <footer>
+    شكراً لمتابعتكم<br/>
+    <a href="https://www.instagram.com/things.ae/">@things.ae</a>
+  </footer>
+</main>
+</body>
 </html>
