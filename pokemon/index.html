@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>مجموعة البوكيمون</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg:#f4f5f7; --card:#ffffff; --ink:#131a26; --muted:#687386; --line:#e4e8ef;
+    --navy:#101b2e; --navy2:#182740; --yellow:#ffcb05; --blue:#2a75bb;
+    --green:#0e9f6e; --green-bg:#e6f7f0; --green-dark:#067a52;
+    --orange:#f06423; --orange-bg:#fff0e8; --orange-dark:#c24e12;
+    --sky:#2477c9; --sky-bg:#e8f2fd; --sky-dark:#175c9e;
+    --shadow:0 10px 30px rgba(16,27,46,.08);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#0d131d; --card:#16202f; --ink:#f2f5fa; --muted:#9aa8bc; --line:#263448;
+      --navy:#0a1220; --navy2:#142238;
+      --green-bg:#0d2b21; --green-dark:#3dd79f;
+      --orange-bg:#33200f; --orange-dark:#ff9a5c;
+      --sky-bg:#10283f; --sky-dark:#6db3ee;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:18px 16px 40px}
+  .num{font-family:"Cairo",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .en{direction:ltr;unicode-bidi:isolate}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:linear-gradient(150deg,var(--navy2),var(--navy) 70%);
+    color:#fff;border-radius:28px;padding:30px 24px 24px;position:relative;overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .hero::after{
+    content:"";position:absolute;inset-inline-end:-70px;top:-70px;width:230px;height:230px;border-radius:50%;
+    border:34px solid rgba(255,203,5,.16);
+  }
+  .hero::before{
+    content:"";position:absolute;inset-inline-end:28px;top:28px;width:34px;height:34px;border-radius:50%;
+    background:var(--yellow);opacity:.9;
+  }
+  .hero .label{font-size:17px;font-weight:600;color:#c7d3e6;position:relative;z-index:1}
+  .hero .total{position:relative;z-index:1;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:2px}
+  .hero .total .big{font-family:"Cairo";font-weight:900;font-size:clamp(56px,14vw,92px);line-height:1.05;color:var(--yellow)}
+  .hero .total .cur{font-family:"Cairo";font-weight:800;font-size:clamp(22px,5vw,32px)}
+  .hero .sub{position:relative;z-index:1;color:#aebdd2;font-size:15px;margin-top:2px}
+
+  /* distribution bar */
+  .bar{display:flex;height:26px;border-radius:99px;overflow:hidden;margin:22px 0 16px;position:relative;z-index:1;background:rgba(255,255,255,.12)}
+  .bar i{display:block;height:100%}
+  .bar .b1{width:62.2%;background:var(--yellow)}
+  .bar .b2{width:15%;background:#4cc38a}
+  .bar .b3{width:12.5%;background:#5aa9e6}
+  .bar .b4{width:10.3%;background:#b18cff}
+
+  .wallets{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
+  @media(min-width:640px){.wallets{grid-template-columns:repeat(4,1fr)}}
+  .wallet{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:14px 14px 12px}
+  .wallet .dot{width:12px;height:12px;border-radius:4px;display:inline-block;vertical-align:-1px;margin-inline-end:6px}
+  .wallet .name{font-weight:700;font-size:15px;color:#e8eef7}
+  .wallet .amt{font-family:"Cairo";font-weight:900;font-size:27px;line-height:1.25}
+  .wallet .amt small{font-size:14px;font-weight:700;color:#c7d3e6}
+  .wallet .meta{color:#9fb0c7;font-size:13.5px}
+  .wallet .pct{color:#fff;font-weight:700}
+
+  /* ---------- nav pills ---------- */
+  .nav{display:flex;gap:10px;margin:18px 0 6px}
+  .nav a{
+    flex:1;text-align:center;text-decoration:none;font-family:"Cairo";font-weight:800;font-size:19px;
+    padding:13px 4px;border-radius:16px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:7px;
+  }
+  .nav a svg{width:21px;height:21px;flex:none}
+  .nav .n-keep{background:var(--green-bg);color:var(--green-dark)}
+  .nav .n-sell{background:var(--orange-bg);color:var(--orange-dark)}
+  .nav .n-buy{background:var(--sky-bg);color:var(--sky-dark)}
+
+  /* ---------- sections ---------- */
+  section{margin-top:26px;scroll-margin-top:14px}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+  .sec-icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;color:#fff;flex:none}
+  .sec-icon svg{width:30px;height:30px}
+  .sec-head h2{font-family:"Cairo";font-weight:900;font-size:34px;margin:0;line-height:1.15}
+  .sec-head p{margin:0;color:var(--muted);font-size:15.5px;font-weight:500}
+  .keep .sec-icon{background:var(--green)} .keep h2{color:var(--green-dark)}
+  .sell .sec-icon{background:var(--orange)} .sell h2{color:var(--orange-dark)}
+  .buy  .sec-icon{background:var(--sky)}   .buy  h2{color:var(--sky-dark)}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);margin-bottom:12px}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+  .card-top h3{font-family:"Cairo";font-weight:800;font-size:20px;margin:0;display:flex;align-items:center;gap:9px}
+  .card-top h3 svg{width:23px;height:23px;flex:none}
+  .keep .card-top h3 svg{color:var(--green)}
+  .sell .card-top h3 svg{color:var(--orange)}
+  .buy  .card-top h3 svg{color:var(--sky)}
+  .tag{font-size:13.5px;font-weight:700;padding:5px 12px;border-radius:99px;white-space:nowrap}
+  .keep .tag{background:var(--green-bg);color:var(--green-dark)}
+  .sell .tag{background:var(--orange-bg);color:var(--orange-dark)}
+  .buy  .tag{background:var(--sky-bg);color:var(--sky-dark)}
+  .sum{font-family:"Cairo";font-weight:900;font-size:30px;line-height:1.2}
+  .sum small{font-size:15px;font-weight:700;color:var(--muted)}
+  .keep .sum{color:var(--green-dark)} .sell .sum{color:var(--orange-dark)} .buy .sum{color:var(--sky-dark)}
+
+  .rows{margin-top:10px;border-top:1px dashed var(--line)}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 2px;border-bottom:1px dashed var(--line)}
+  .row:last-child{border-bottom:0;padding-bottom:2px}
+  .row .rname{font-weight:600;font-size:16.5px}
+  .row .rname .en{font-family:"Cairo";font-weight:700}
+  .row .rnote{display:block;color:var(--muted);font-size:13.5px;font-weight:500}
+  .row .rprice{font-family:"Cairo";font-weight:800;font-size:19px;white-space:nowrap}
+  .row .rprice small{font-size:12.5px;color:var(--muted);font-weight:700}
+
+  @media(min-width:640px){
+    .rows.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+  }
+
+  .big-row{display:flex;align-items:center;gap:14px}
+  .big-row .grow{flex:1;min-width:0}
+  .big-row .title{font-family:"Cairo";font-weight:800;font-size:20px;line-height:1.3}
+  .big-row .note{color:var(--muted);font-size:14.5px;font-weight:500}
+  .count-badge{
+    font-family:"Cairo";font-weight:900;font-size:22px;min-width:56px;height:56px;padding:0 8px;
+    border-radius:16px;display:grid;place-items:center;flex:none;text-align:center;line-height:1;
+  }
+  .count-badge small{display:block;font-size:11px;font-weight:700;margin-top:3px}
+  .sell .count-badge{background:var(--orange-bg);color:var(--orange-dark)}
+
+  /* sell: three plain, scannable cards */
+  .sell-grid{display:grid;gap:12px;margin-bottom:12px}
+  @media(min-width:700px){.sell-grid{grid-template-columns:repeat(3,1fr)}}
+  .sell-card{
+    background:var(--card);border:1px solid var(--line);border-radius:24px;
+    padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  }
+  .sell-ico{
+    width:68px;height:68px;border-radius:20px;background:var(--orange-bg);
+    color:var(--orange-dark);display:grid;place-items:center;margin-bottom:16px;
+  }
+  .sell-ico svg{width:37px;height:37px}
+  .sell-card h3{
+    font-family:"Cairo",sans-serif;font-weight:900;font-size:25px;line-height:1.3;margin:0;
+  }
+  .sell-card p{color:var(--muted);font-size:16.5px;font-weight:500;line-height:1.65;margin:6px 0 20px}
+  .sell-price{
+    margin-top:auto;background:var(--orange-bg);border-radius:18px;
+    padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .sell-price .approx{font-weight:700;font-size:15px;color:var(--orange-dark);white-space:nowrap}
+  .sell-price .amount{
+    font-family:"Cairo",sans-serif;font-weight:900;font-size:34px;line-height:1.15;
+    color:var(--orange-dark);white-space:nowrap;
+  }
+  .sell-price .amount small{font-size:15px;font-weight:800}
+  @media(max-width:699px){
+    .sell-card{padding:20px}
+    .sell-ico{width:60px;height:60px;border-radius:18px;margin-bottom:13px}
+    .sell-ico svg{width:33px;height:33px}
+    .sell-card p{margin-bottom:16px}
+  }
+
+  .total-band{
+    border-radius:22px;padding:20px;text-align:center;color:#fff;box-shadow:var(--shadow);
+  }
+  .total-band .tlabel{font-size:16px;font-weight:700;opacity:.92}
+  .total-band .tamt{font-family:"Cairo";font-weight:900;font-size:clamp(34px,8.5vw,48px);line-height:1.25}
+  .total-band .tamt small{font-size:18px;font-weight:800}
+  .total-band .tnote{font-size:14.5px;font-weight:600;opacity:.92;margin-top:3px}
+  .sell .total-band{background:linear-gradient(140deg,#f57a35,var(--orange) 60%,#d94f0e)}
+  .buy .total-band{background:linear-gradient(140deg,#3d8bd8,var(--sky) 60%,#175c9e)}
+
+  .cash{display:flex;align-items:center;gap:14px}
+  .cash .coin{
+    width:56px;height:56px;border-radius:50%;background:var(--yellow);color:#5c4a00;flex:none;
+    display:grid;place-items:center;font-family:"Cairo";font-weight:900;font-size:24px;
+    box-shadow:inset 0 0 0 4px rgba(255,255,255,.45);
+  }
+
+  .arrow{display:flex;justify-content:center;margin:20px 0 -6px;color:var(--muted)}
+  .arrow svg{width:30px;height:30px}
+
+  .foot{margin-top:30px;text-align:center;color:var(--muted);font-size:14px;line-height:1.9}
+  .foot .src{font-weight:600}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  /* ---------- tabs ---------- */
+  .tabs{display:flex;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px;margin-bottom:16px;box-shadow:var(--shadow)}
+  .tabs button{flex:1;border:0;cursor:pointer;background:transparent;color:var(--muted);font-family:"Cairo";font-weight:800;font-size:18px;padding:13px 6px;border-radius:15px;min-height:54px;line-height:1.25}
+  .tabs button small{display:block;font-family:"IBM Plex Sans Arabic";font-size:12.5px;font-weight:600;opacity:.85}
+  .tabs button[aria-selected="true"]{background:var(--navy2);color:#fff}
+  .tabs button[aria-selected="true"] small{color:var(--yellow)}
+  .tab-panel[hidden]{display:none}
+
+  /* ---------- set tables ---------- */
+  .sets-hero{background:linear-gradient(150deg,var(--navy2),var(--navy) 70%);color:#fff;border-radius:28px;padding:24px;box-shadow:var(--shadow)}
+  .sets-hero h2{font-family:"Cairo";font-weight:900;font-size:30px;margin:0;line-height:1.3}
+  .sets-hero p{color:#aebdd2;margin:4px 0 18px;font-size:15.5px;font-weight:500}
+  .progress-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .progress-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:14px}
+  .progress-box .plabel{font-weight:700;color:#e8eef7;font-size:15px}
+  .progress-box .pnum{font-family:"Cairo";font-weight:900;font-size:30px;line-height:1.3}
+  .progress-box .pnum small{font-size:16px;color:#c7d3e6}
+  .pbar{height:12px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;margin-top:8px}
+  .pbar i{display:block;height:100%;border-radius:99px}
+  .pbar .fill-main{width:10.9%;background:var(--yellow)}
+  .pbar .fill-special{width:8.7%;background:#4cc38a}
+
+  .sets-tools{margin:16px 0 4px}
+  .sets-tools input{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:14px 16px;font-family:inherit;font-size:16.5px;font-weight:600;box-shadow:var(--shadow)}
+  .sets-tools input::placeholder{color:var(--muted)}
+  .filter-row{display:flex;gap:8px;margin-top:10px}
+  .filter-row button{flex:1;border:1px solid var(--line);background:var(--card);color:var(--muted);cursor:pointer;font-family:"Cairo";font-weight:800;font-size:16.5px;padding:11px 4px;border-radius:14px;min-height:48px}
+  .filter-row button[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:#3d3000}
+
+  .table-card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden;margin-top:14px}
+  .table-head{padding:20px 20px 14px}
+  .table-head h3{font-family:"Cairo";font-weight:900;font-size:25px;margin:0;line-height:1.35}
+  .table-head p{color:var(--muted);margin:3px 0 0;font-size:15px;font-weight:500}
+  .table-head .th-count{font-family:"Cairo";font-weight:900}
+  table.sets{width:100%;border-collapse:collapse;table-layout:fixed}
+  table.sets th{font-size:13.5px;color:var(--muted);font-weight:700;text-align:start;padding:10px 12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  table.sets td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle;font-size:16px}
+  table.sets tr:last-child td{border-bottom:0}
+  table.sets .c-num{width:46px}
+  table.sets .c-year{width:60px}
+  table.sets .c-price{width:118px}
+  table.sets .c-status{width:104px}
+  table.sets td.c-price{font-family:"Cairo";font-weight:900;font-size:17px;line-height:1.3}
+  table.sets td.c-price small{font-size:12px;color:var(--muted);font-weight:700}
+  table.sets td.c-price .star{color:var(--orange);font-weight:900}
+  table.sets td.c-price .plabel{display:block;font-family:"IBM Plex Sans Arabic";font-size:12px;font-weight:600;color:var(--muted)}
+  .price-note{background:rgba(255,203,5,.14);border:1px solid rgba(255,203,5,.35);border-radius:16px;padding:12px 14px;margin:0 0 16px;font-size:14.5px;font-weight:600;line-height:1.8;color:#f5e9bd}
+  .price-note b{color:var(--yellow)}
+  table.sets td.c-num{font-family:"Cairo";font-weight:800;color:var(--muted);font-size:15px}
+  table.sets td.c-year{font-family:"Cairo";font-weight:700;color:var(--muted)}
+  table.sets .set-name{font-family:"Cairo";font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+  table.sets tr.era td{background:var(--sky-bg);color:var(--sky-dark);font-family:"Cairo";font-weight:900;font-size:15.5px;padding:9px 12px}
+  table.sets tr.owned td{background:var(--green-bg)}
+  table.sets tr.owned .set-name{font-weight:900}
+  .status-pill{display:inline-flex;align-items:center;gap:4px;font-family:"Cairo";font-weight:900;font-size:14.5px;padding:5px 11px;border-radius:99px;white-space:nowrap}
+  .status-pill.owned{background:var(--green);color:#fff}
+  .status-pill.watching{background:var(--sky-bg);color:var(--sky-dark)}
+  .status-none{color:var(--muted);font-weight:700}
+  .empty-row td{text-align:center;color:var(--muted);font-weight:600;padding:22px 12px}
+  @media(max-width:520px){
+    .sets-hero{padding:20px 16px}
+    .progress-grid{grid-template-columns:1fr 1fr;gap:8px}
+    .progress-box{padding:12px}
+    .progress-box .pnum{font-size:25px}
+    table.sets td{padding:10px 8px;font-size:15.5px}
+    table.sets th{padding:9px 8px}
+    table.sets .c-num{display:none}
+    table.sets .c-year{width:46px}
+    table.sets .c-price{width:86px}
+    table.sets .c-status{width:88px}
+    table.sets td.c-price{font-size:15.5px}
+    .status-pill{font-size:13px;padding:5px 8px}
+    .tabs button{font-size:16.5px}
+  }
+
+
+  /* ---------- My PC ---------- */
+  .pc-hero{background:linear-gradient(150deg,var(--navy2),var(--navy) 70%);color:#fff;border-radius:28px;padding:24px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .pc-hero::after{content:"";position:absolute;inset-inline-end:-60px;top:-60px;width:200px;height:200px;border-radius:50%;border:30px solid rgba(255,203,5,.16)}
+  .pc-hero h2{font-family:"Cairo";font-weight:900;font-size:30px;margin:0;line-height:1.3;position:relative;z-index:1}
+  .pc-hero p{color:#aebdd2;margin:4px 0 0;font-size:15.5px;font-weight:500;position:relative;z-index:1}
+  .pc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;position:relative;z-index:1}
+  .pc-stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:13px 14px}
+  .pc-stat .slabel{font-weight:700;color:#c7d3e6;font-size:13.5px}
+  .pc-stat .snum{font-family:"Cairo";font-weight:900;font-size:27px;line-height:1.3}
+  .pc-stat .snum small{font-size:14px;color:#c7d3e6;font-weight:700}
+  .pc-stat .snum.gold{color:var(--yellow)}
+
+  .pc-feature{display:flex;gap:18px;align-items:center;background:var(--card);border:2px solid var(--yellow);border-radius:24px;padding:18px;box-shadow:var(--shadow);margin-top:14px}
+  .pc-feature img{width:150px;aspect-ratio:63/88;object-fit:cover;border-radius:12px;flex:none;box-shadow:0 8px 22px rgba(16,27,46,.25)}
+  .pc-feature .fbody{min-width:0}
+  .pc-feature h3{font-family:"Cairo";font-weight:900;font-size:24px;margin:6px 0 2px;line-height:1.3}
+  .pc-feature .fset{color:var(--muted);font-weight:600;font-size:15px}
+  .pc-feature .fprice{font-family:"Cairo";font-weight:900;font-size:36px;line-height:1.25;margin-top:8px}
+  .pc-feature .fprice small{font-size:16px;color:var(--muted);font-weight:700}
+  .pc-feature .fnote{color:var(--muted);font-size:14.5px;font-weight:500;line-height:1.7}
+
+  .pc-badges{display:flex;gap:6px;flex-wrap:wrap}
+  .pc-badge{font-family:"Cairo";font-weight:900;font-size:13px;padding:4px 11px;border-radius:99px;white-space:nowrap}
+  .pc-badge.future{background:var(--yellow);color:#3d3000}
+  .pc-badge.psa{background:var(--navy2);color:#fff}
+  .pc-badge.qty{background:var(--sky-bg);color:var(--sky-dark)}
+
+  .pc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  @media(min-width:640px){.pc-grid{grid-template-columns:repeat(3,1fr)}}
+  @media(min-width:820px){.pc-grid{grid-template-columns:repeat(4,1fr)}}
+  .pc-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+  .pc-card .imgwrap{position:relative}
+  .pc-card img{width:100%;aspect-ratio:63/88;object-fit:cover;border-radius:12px;display:block;background:var(--line)}
+  .pc-card .imgwrap .pc-badges{position:absolute;top:8px;inset-inline-start:8px}
+  .pc-card h3{font-family:"Cairo";font-weight:800;font-size:16.5px;line-height:1.35;margin:10px 0 1px;overflow-wrap:anywhere}
+  .pc-card .cset{color:var(--muted);font-size:13px;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+  .pc-card .cprice{margin-top:auto;padding-top:8px;font-family:"Cairo";font-weight:900;font-size:21px;line-height:1.25}
+  .pc-card .cprice small{font-size:12.5px;color:var(--muted);font-weight:700}
+  .pc-card .ctotal{color:var(--muted);font-size:13px;font-weight:600}
+  @media(max-width:520px){
+    .pc-hero{padding:20px 16px}
+    .pc-stats{gap:8px}
+    .pc-stat{padding:11px}
+    .pc-stat .snum{font-size:22px}
+    .pc-feature{gap:14px;padding:14px}
+    .pc-feature img{width:118px}
+    .pc-feature h3{font-size:20px}
+    .pc-feature .fprice{font-size:30px}
+    .tabs button{font-size:15.5px;padding:12px 2px}
+    .tabs button small{font-size:11px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="tabs" role="tablist" aria-label="أقسام الصفحة">
+    <button type="button" id="tab-home" role="tab" aria-selected="true" aria-controls="panel-home">مجموعتي<small>يبقى • ينباع • ينشري</small></button>
+    <button type="button" id="tab-sets" role="tab" aria-selected="false" aria-controls="panel-sets">كل الإصدارات<small>جدول البوستر بوكسات + جدول بدون بوكس</small></button>
+    <button type="button" id="tab-mypc" role="tab" aria-selected="false" aria-controls="panel-mypc"><span class="en">My PC</span><small>بطاقاتي بالصور</small></button>
+  </div>
+  <div id="panel-home" class="tab-panel" role="tabpanel" aria-labelledby="tab-home">
+
+
+  <!-- ===== القيمة الكلية ===== -->
+  <header class="hero">
+    <div class="label">قيمة مجموعتك اليوم</div>
+    <div class="total"><span class="big num">21,352</span><span class="cur">درهم</span></div>
+    <div class="sub">376 قطعة &nbsp;•&nbsp; 22 ديسمبر 2026</div>
+
+    <div class="bar" role="img" aria-label="توزيع القيمة: البوكسات المختومة 62٪، البايندر 15٪، بيكاتشو 13٪، المقيمة 10٪">
+      <i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i>
+    </div>
+
+    <div class="wallets">
+      <div class="wallet">
+        <div class="name"><span class="dot" style="background:var(--yellow)"></span>بوكسات مختومة</div>
+        <div class="amt num">13,285 <small>درهم</small></div>
+        <div class="meta">14 بوكس &nbsp;•&nbsp; <span class="pct num">62%</span></div>
+      </div>
+      <div class="wallet">
+        <div class="name"><span class="dot" style="background:#4cc38a"></span>البايندر</div>
+        <div class="amt num">3,205 <small>درهم</small></div>
+        <div class="meta">297 بطاقة &nbsp;•&nbsp; <span class="pct num">15%</span></div>
+      </div>
+      <div class="wallet">
+        <div class="name"><span class="dot" style="background:#5aa9e6"></span>بيكاتشو <span class="en">My PC</span></div>
+        <div class="amt num">2,679 <small>درهم</small></div>
+        <div class="meta">50 بطاقة &nbsp;•&nbsp; <span class="pct num">13%</span></div>
+      </div>
+      <div class="wallet">
+        <div class="name"><span class="dot" style="background:#b18cff"></span>بطاقات مقيّمة</div>
+        <div class="amt num">2,182 <small>درهم</small></div>
+        <div class="meta">15 بطاقة &nbsp;•&nbsp; <span class="pct num">10%</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== تنقّل ===== -->
+  <nav class="nav" aria-label="أقسام الصفحة">
+    <a class="n-keep" href="#keep">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      يبقى
+    </a>
+    <a class="n-sell" href="#sell">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
+      ينباع
+    </a>
+    <a class="n-buy" href="#buy">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.6 12.5a1 1 0 0 0 1 .5h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg>
+      ينشري
+    </a>
+  </nav>
+
+  <!-- ===== يبقى ===== -->
+  <section class="keep" id="keep">
+    <div class="sec-head">
+      <div class="sec-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      </div>
+      <div>
+        <h2>يبقى</h2>
+        <p>قلب المجموعة — ما ينفتح ولا ينباع</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/></svg>
+          8 بوكسات قوية
+        </h3>
+        <span class="tag">مختومة — لا تنفتح</span>
+      </div>
+      <div class="sum num">9,704 <small>درهم</small></div>
+      <div class="rows cols">
+        <div class="row"><span class="rname en">Obsidian Flames</span><span class="rprice num">1,391 <small>درهم</small></span></div>
+        <div class="row"><span class="rname en">Destined Rivals</span><span class="rprice num">1,358 <small>درهم</small></span></div>
+        <div class="row"><span class="rname en">Twilight Masquerade</span><span class="rprice num">1,279 <small>درهم</small></span></div>
+        <div class="row"><span class="rname en">Phantasmal Flames</span><span class="rprice num">1,267 <small>درهم</small></span></div>
+        <div class="row"><span class="rname en">Temporal Forces</span><span class="rprice num">1,176 <small>درهم</small></span></div>
+        <div class="row"><span class="rname en">Surging Sparks</span><span class="rprice num">1,100 <small>درهم</small></span></div>
+        <div class="row"><span class="rname en">Mega Evolution</span><span class="rprice num">1,097 <small>درهم</small></span></div>
+        <div class="row"><span class="rname en">Paradox Rift</span><span class="rprice num">1,036 <small>درهم</small></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          3 بوكسات 2026
+        </h3>
+        <span class="tag">تنحفظ سنتين +</span>
+      </div>
+      <div class="sum num">1,904 <small>درهم</small></div>
+      <div class="rows">
+        <div class="row"><span class="rname en">Pitch Black</span><span class="rprice num">647 <small>درهم</small></span></div>
+        <div class="row"><span class="rname en">Chaos Rising</span><span class="rprice num">630 <small>درهم</small></span></div>
+        <div class="row"><span class="rname en">Perfect Order</span><span class="rprice num">627 <small>درهم</small></span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="rows" style="border-top:0;margin-top:0">
+        <div class="row" style="padding-top:2px">
+          <span class="rname"><span class="en">Journey Together</span><span class="rnote">بوكس مختوم</span></span>
+          <span class="rprice num">757 <small>درهم</small></span>
+        </div>
+        <div class="row">
+          <span class="rname">2 × <span class="en">ETB</span><span class="rnote">مختومة</span></span>
+          <span class="rprice num">919 <small>درهم</small></span>
+        </div>
+        <div class="row">
+          <span class="rname"><span class="en">Pikachu — Toys R Us</span><span class="rnote">أغلى بطاقة عندك</span></span>
+          <span class="rprice num">1,594 <small>درهم</small></span>
+        </div>
+        <div class="row">
+          <span class="rname"><span class="en">Meowth — Toys R Us</span><span class="rnote">مقيّمة</span></span>
+          <span class="rprice num">799 <small>درهم</small></span>
+        </div>
+        <div class="row">
+          <span class="rname">أعلى 5 بطاقات بالبايندر</span>
+          <span class="rprice num">665 <small>درهم</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="arrow" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14"/><path d="m6 13 6 6 6-6"/></svg>
+  </div>
+
+  <!-- ===== ينباع ===== -->
+  <section class="sell" id="sell">
+    <div class="sec-head">
+      <div class="sec-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="m6 11 6 6 6-6"/><path d="M4 21h16"/></svg>
+      </div>
+      <div>
+        <h2>ينباع</h2>
+        <p>هذي أشياء زايدة عندك، بيعها وحوّلها فلوس</p>
+      </div>
+    </div>
+
+    <div class="sell-grid">
+      <article class="sell-card">
+        <div class="sell-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8z"/>
+            <path d="M8 7H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/>
+            <path d="m11.5 8 2.2 2.2-2.2 2.2-2.2-2.2z"/>
+          </svg>
+        </div>
+        <h3>بطاقات البايندر الزايدة</h3>
+        <p>حوالي <span class="num">292</span> بطاقة صغيرة</p>
+        <div class="sell-price">
+          <span class="approx">تجيب تقريباً</span>
+          <span class="amount num">1,650 <small>درهم</small></span>
+        </div>
+      </article>
+
+      <article class="sell-card">
+        <div class="sell-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="3" width="12" height="18" rx="2"/>
+            <path d="M6 8h12"/>
+            <path d="m9.5 14 1.8 1.8 3.4-3.6"/>
+          </svg>
+        </div>
+        <h3>بطاقات مقيّمة ما تحتاجها</h3>
+        <p><span class="num">14</span> بطاقة مقيّمة، أبقينا <span class="en">Meowth</span> بس</p>
+        <div class="sell-price">
+          <span class="approx">تجيب تقريباً</span>
+          <span class="amount num">1,170 <small>درهم</small></span>
+        </div>
+      </article>
+
+      <article class="sell-card">
+        <div class="sell-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="8" width="12" height="13" rx="2"/>
+            <path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/>
+            <path d="m14.2 11-2.1 3h2l-1.4 3.2 3.2-3.7h-2.1z"/>
+          </svg>
+        </div>
+        <h3>بيكاتشو مكرر</h3>
+        <p>نسخ زايدة من مجموعة بيكاتشو</p>
+        <div class="sell-price">
+          <span class="approx">تجيب تقريباً</span>
+          <span class="amount num">660 <small>درهم</small></span>
+        </div>
+      </article>
+    </div>
+
+    <div class="total-band">
+      <div class="tlabel">المجموع التقريبي</div>
+      <div class="tamt num">3,480 <small>درهم</small></div>
+      <div class="tnote">ينباع محلياً لهواة بالإمارات، والسعر النهائي حسب السوق</div>
+    </div>
+  </section>
+
+  <div class="arrow" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14"/><path d="m6 13 6 6 6-6"/></svg>
+  </div>
+
+  <!-- ===== ينشري ===== -->
+  <section class="buy" id="buy">
+    <div class="sec-head">
+      <div class="sec-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.6 12.5a1 1 0 0 0 1 .5h8.9a1 1 0 0 0 1-.8L20 7H6"/></svg>
+      </div>
+      <div>
+        <h2>ينشري بداله</h2>
+        <p>بفلوس البيع — بوكسات مختومة بس</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="rows" style="border-top:0;margin-top:0">
+        <div class="row" style="padding-top:2px">
+          <span class="rname"><span class="en">Delta Reign</span> بوكس<span class="rnote">إذا لقيته قريب هالسعر محلياً</span></span>
+          <span class="rprice num">615 <small>درهم</small></span>
+        </div>
+        <div class="row">
+          <span class="rname">بوكس ثاني <span class="en">Pitch Black</span></span>
+          <span class="rprice num">647 <small>درهم</small></span>
+        </div>
+        <div class="row">
+          <span class="rname">بوكس ثاني <span class="en">Perfect Order</span></span>
+          <span class="rprice num">627 <small>درهم</small></span>
+        </div>
+        <div class="row">
+          <span class="rname"><span class="en">Prismatic Evolutions ETB</span></span>
+          <span class="rprice num">441 <small>درهم</small></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="cash">
+        <div class="coin" aria-hidden="true">د</div>
+        <div>
+          <div class="title" style="font-family:Cairo;font-weight:800;font-size:20px">الباقي يبقى كاش</div>
+          <div class="note" style="color:var(--muted);font-size:14.5px;font-weight:500">لين ينزل إصدار جديد بسعر الإصدار — لا تشتري بوكس مهايب فوق سعره</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="total-band">
+      <div class="tlabel">النتيجة</div>
+      <div class="tamt">قطع أقل… قيمة أقوى</div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="src">الأرقام من ملفك على Collectr — 22 ديسمبر 2026</div>
+    <div>قيم Collectr تقديرية، والبيع الفعلي أقل عادةً، خصوصاً بالجملة.</div>
+  </footer>
+
+
+  </div><!-- /panel-home -->
+
+  <!-- ===== تاب: كل الإصدارات ===== -->
+  <div id="panel-sets" class="tab-panel" role="tabpanel" aria-labelledby="tab-sets" hidden>
+    <div class="sets-hero">
+      <h2>كل الإصدارات الإنجليزية</h2>
+      <p>من أول إصدار <span class="en">Base Set</span> سنة 1999 لين آخر إصدار <span class="en">Delta Reign</span> — نوفمبر 2026. الإنجليزي فقط.</p>
+      <div class="price-note">الأسعار: <b>TCGplayer Market Price</b> محولة للدرهم (×3.6725)، آخر تحديث: <b>22 ديسمبر 2026</b>، وتتحدث الأسعار كل أسبوع — التحديث الجاي: <b>29 ديسمبر 2026</b>. أسعار الإمارات المحلية قد تكون أعلى. السعر المعلّم بـ* من PriceCharting أو وسيط مبيعات eBay، لأن TCGplayer ما عنده سعر سوق لهالمنتج القديم.</div>
+      <div class="progress-grid">
+        <div class="progress-box">
+          <div class="plabel">بوستر بوكسات عندك</div>
+          <div class="pnum num">12 <small>من 110</small></div>
+          <div class="pbar" role="img" aria-label="عندك 12 من 110 بوستر بوكس"><i class="fill-main"></i></div>
+        </div>
+        <div class="progress-box">
+          <div class="plabel">بدون بوستر بوكس عندك</div>
+          <div class="pnum num">2 <small>من 23</small></div>
+          <div class="pbar" role="img" aria-label="عندك 2 من 23 إصدار بدون بوستر بوكس"><i class="fill-special"></i></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sets-tools">
+      <input id="sets-search" type="search" placeholder="ابحث عن إصدار… مثل Evolving Skies" aria-label="ابحث عن إصدار" />
+      <div class="filter-row" role="group" aria-label="تصفية الجدولين">
+        <button type="button" data-filter="all" aria-pressed="true">الكل</button>
+        <button type="button" data-filter="owned" aria-pressed="false">✓ اللي عندي</button>
+        <button type="button" data-filter="missing" aria-pressed="false">اللي ناقصني</button>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <div class="table-head">
+        <h3>الجدول الأول: البوستر بوكسات</h3>
+        <p><span class="th-count num">110</span> بوستر بوكس إنجليزي، بالترتيب من الأقدم للأحدث — المعلّم بالأخضر عندك. السعر = البوستر بوكس المختوم.</p>
+      </div>
+      <table class="sets" id="table-main">
+        <thead><tr>
+          <th class="c-num">#</th><th>الإصدار</th><th class="c-year">السنة</th><th class="c-price">السعر</th><th class="c-status">عندي؟</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="table-card">
+      <div class="table-head">
+        <h3>الجدول الثاني: بدون بوستر بوكس</h3>
+        <p><span class="th-count num">23</span> إصدار خاص ما نزل له بوستر بوكس إنجليزي — ينباع <span class="en">ETB</span> وباندل وكولكشن بس. المعلّم بالأخضر عندك منه <span class="en">ETB</span>. السعر = <span class="en">ETB</span> القياسي، إلا اللي مكتوب تحت سعره نوع ثاني.</p>
+      </div>
+      <table class="sets" id="table-special">
+        <thead><tr>
+          <th class="c-num">#</th><th>الإصدار</th><th class="c-year">السنة</th><th class="c-price">السعر</th><th class="c-status">عندي؟</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <footer class="foot">
+      <div class="src">اللي عندك من ملفك على Collectr — 22 ديسمبر 2026</div>
+      <div>القائمة: كل الإصدارات الإنجليزية لين Delta Reign. البرومو وبطاقات McDonald's وTrick or Trade ما انحسبت إصدارات.</div>
+      <div>مصادر الأسعار: TCGplayer Market Price للمنتج الإنجليزي المختوم، والأسعار المعلّمة بـ* من <a href="https://www.pricecharting.com" target="_blank" rel="noopener">PriceCharting</a> أو وسيط مبيعات eBay المنجزة أو آخر بيع موثق — البوكسات القديمة تنباع نادراً فأسعارها تقريبية.</div>
+      <div>المصادر: <a href="https://www.tcgplayer.com/content/article/Every-Pok%C3%A9mon-TCG-Set-in-Order-Newest-to-Oldest/02f9330b-d44a-48d3-9162-f4ce1909f0f6" target="_blank" rel="noopener">TCGplayer — كل الإصدارات بالترتيب</a> • <a href="https://dexcompare.io/ae/guides/booster-box-vs-etb-vs-booster-bundle" target="_blank" rel="noopener">DexCompare — الإصدارات بدون بوستر بوكس</a></div>
+    </footer>
+  </div><!-- /panel-sets -->
+
+  <!-- ===== تاب: My PC ===== -->
+  <div id="panel-mypc" class="tab-panel" role="tabpanel" aria-labelledby="tab-mypc" hidden>
+    <div class="pc-hero">
+      <h2>مجموعة بيكاتشو الشخصية <span class="en">My PC</span></h2>
+      <p>بطاقاتك مرتبة من الأغلى للأرخص — الأسعار بالدرهم من قيم Collectr.</p>
+      <div class="pc-stats">
+        <div class="pc-stat"><div class="slabel">القيمة الكلية</div><div class="snum gold num">2,679 <small>درهم</small></div></div>
+        <div class="pc-stat"><div class="slabel">عدد البطاقات</div><div class="snum num">50 <small>بطاقة</small></div></div>
+        <div class="pc-stat"><div class="slabel">لها مستقبل</div><div class="snum num">4 <small>بطاقات</small></div></div>
+      </div>
+    </div>
+
+    <article class="pc-feature">
+      <img src="data:image/webp;base64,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" alt="بطاقة Pikachu نسخة Toys R Us" />
+      <div class="fbody">
+        <div class="pc-badges"><span class="pc-badge future">لها مستقبل</span><span class="pc-badge psa en">PSA 9</span></div>
+        <h3 class="en">Pikachu (Toys R Us)</h3>
+        <div class="fset"><span class="en">Promo • 026/083</span> — قطعة الأساس في المجموعة</div>
+        <div class="fprice num">1,594 <small>درهم</small></div>
+        <div class="fnote">مقيّمة PSA 9، وهي وحدها حوالي 60٪ من قيمة My PC.</div>
+      </div>
+    </article>
+
+    <div class="pc-grid" id="pc-grid"></div>
+
+    <footer class="foot">
+      <div class="src">الأسعار والصور من ملفك على Collectr — 22 ديسمبر 2026</div>
+      <div>السعر بالدرهم = قيمة Collectr بالدولار × 3.6725، مقرباً. شارة «لها مستقبل» على البطاقات الأربع الأقوى للمستقبل.</div>
+    </footer>
+  </div><!-- /panel-mypc -->
+</div>
+
+
+<script>
+(function(){
+  var MAIN = [["Original Series — البداية", [["Base Set", 1999, 0, 126964, 1, ""], ["Jungle", 1999, 0, 38467, 1, ""], ["Fossil", 1999, 0, 64269, 1, ""], ["Base Set 2", 2000, 0, 79203, 1, ""], ["Team Rocket", 2000, 0, 35531, 1, ""], ["Gym Heroes", 2000, 0, 88829, 1, ""], ["Gym Challenge", 2000, 0, 74980, 1, ""]]], ["Neo Series", [["Neo Genesis", 2000, 0, 196482, 1, ""], ["Neo Discovery", 2001, 0, 42928, 1, ""], ["Neo Revelation", 2001, 0, 44604, 1, ""], ["Neo Destiny", 2002, 0, 51599, 1, ""]]], ["Legendary Collection", [["Legendary Collection", 2002, 0, 291667, 1, ""]]], ["e-Card Series", [["Expedition Base Set", 2002, 0, 595047, 1, ""], ["Aquapolis", 2003, 0, 372639, 1, ""], ["Skyridge", 2003, 0, 780406, 1, ""]]], ["EX Series", [["EX Ruby & Sapphire", 2003, 0, 59662, 1, ""], ["EX Sandstorm", 2003, 0, 57617, 1, ""], ["EX Dragon", 2003, 0, 149938, 1, ""], ["EX Team Magma vs Team Aqua", 2004, 0, 61450, 1, ""], ["EX Hidden Legends", 2004, 0, 62983, 1, ""], ["EX FireRed & LeafGreen", 2004, 0, 74092, 1, ""], ["EX Team Rocket Returns", 2004, 0, 153977, 1, ""], ["EX Deoxys", 2005, 0, 114554, 1, ""], ["EX Emerald", 2005, 0, 51611, 1, ""], ["EX Unseen Forces", 2005, 0, 421951, 1, ""], ["EX Delta Species", 2005, 0, 91812, 1, ""], ["EX Legend Maker", 2006, 0, 45233, 1, ""], ["EX Holon Phantoms", 2006, 0, 45674, 1, ""], ["EX Crystal Guardians", 2006, 0, 101758, 1, ""], ["EX Dragon Frontiers", 2006, 0, 37989, 1, ""], ["EX Power Keepers", 2007, 0, 74547, 1, ""]]], ["Diamond & Pearl Series", [["Diamond & Pearl", 2007, 0, 21915, 1, ""], ["Mysterious Treasures", 2007, 0, 66105, 0, ""], ["Secret Wonders", 2007, 0, 41866, 1, ""], ["Great Encounters", 2008, 0, 15250, 1, ""], ["Majestic Dawn", 2008, 0, 21668, 1, ""], ["Legends Awakened", 2008, 0, 26946, 1, ""], ["Stormfront", 2008, 0, 31342, 1, ""]]], ["Platinum Series", [["Platinum", 2009, 0, 33052, 1, ""], ["Rising Rivals", 2009, 0, 33020, 1, ""], ["Supreme Victors", 2009, 0, 52059, 1, ""], ["Arceus", 2009, 0, 51415, 1, ""]]], ["HeartGold & SoulSilver Series", [["HeartGold & SoulSilver", 2010, 0, 17019, 1, ""], ["Unleashed", 2010, 0, 14141, 1, ""], ["Undaunted", 2010, 0, 28317, 1, ""], ["Triumphant", 2010, 0, 19056, 1, ""], ["Call of Legends", 2011, 0, 61514, 1, ""]]], ["Black & White Series", [["Black & White", 2011, 0, 38102, 1, ""], ["Emerging Powers", 2011, 0, 28358, 1, ""], ["Noble Victories", 2011, 0, 33052, 1, ""], ["Next Destinies", 2012, 0, 64636, 1, ""], ["Dark Explorers", 2012, 0, 73821, 1, ""], ["Dragons Exalted", 2012, 0, 83943, 1, ""], ["Boundaries Crossed", 2012, 0, 47237, 1, ""], ["Plasma Storm", 2013, 0, 111489, 1, ""], ["Plasma Freeze", 2013, 0, 53659, 1, ""], ["Plasma Blast", 2013, 0, 46274, 1, ""], ["Legendary Treasures", 2013, 0, 77324, 1, ""]]], ["XY Series", [["XY", 2014, 0, 38561, 0, ""], ["Flashfire", 2014, 0, 36074, 1, ""], ["Furious Fists", 2014, 0, 17325, 0, ""], ["Phantom Forces", 2014, 0, 70473, 1, ""], ["Primal Clash", 2015, 0, 14935, 0, ""], ["Roaring Skies", 2015, 0, 18015, 0, ""], ["Ancient Origins", 2015, 0, 36020, 0, ""], ["BREAKthrough", 2015, 0, 12668, 0, ""], ["BREAKpoint", 2016, 0, 9178, 1, ""], ["Fates Collide", 2016, 0, 12395, 0, ""], ["Steam Siege", 2016, 0, 5471, 0, ""], ["Evolutions", 2016, 0, 10952, 0, ""]]], ["Sun & Moon Series", [["Sun & Moon", 2017, 0, 3803, 0, ""], ["Guardians Rising", 2017, 0, 7125, 0, ""], ["Burning Shadows", 2017, 0, 4865, 0, ""], ["Crimson Invasion", 2017, 0, 2632, 0, ""], ["Ultra Prism", 2018, 0, 6003, 0, ""], ["Forbidden Light", 2018, 0, 6363, 0, ""], ["Celestial Storm", 2018, 0, 10290, 0, ""], ["Lost Thunder", 2018, 0, 6315, 0, ""], ["Team Up", 2019, 0, 43519, 0, ""], ["Unbroken Bonds", 2019, 0, 11079, 0, ""], ["Unified Minds", 2019, 0, 12745, 0, ""], ["Cosmic Eclipse", 2019, 0, 15913, 0, ""]]], ["Sword & Shield Series", [["Sword & Shield", 2020, 0, 2772, 0, ""], ["Rebel Clash", 2020, 0, 1762, 0, ""], ["Darkness Ablaze", 2020, 0, 1277, 0, ""], ["Vivid Voltage", 2020, 0, 1207, 0, ""], ["Battle Styles", 2021, 0, 1003, 0, ""], ["Chilling Reign", 2021, 0, 1737, 0, ""], ["Evolving Skies", 2021, 0, 8343, 0, ""], ["Fusion Strike", 2021, 0, 3568, 0, ""], ["Brilliant Stars", 2022, 0, 2378, 0, ""], ["Astral Radiance", 2022, 0, 1490, 0, ""], ["Lost Origin", 2022, 0, 2900, 0, ""], ["Silver Tempest", 2022, 0, 1873, 0, ""]]], ["Scarlet & Violet Series", [["Scarlet & Violet", 2023, 0, 1098, 0, ""], ["Paldea Evolved", 2023, 0, 1747, 0, ""], ["Obsidian Flames", 2023, 1, 1381, 0, ""], ["Paradox Rift", 2023, 1, 1036, 0, ""], ["Temporal Forces", 2024, 1, 1175, 0, ""], ["Twilight Masquerade", 2024, 1, 1279, 0, ""], ["Stellar Crown", 2024, 0, 1094, 0, ""], ["Surging Sparks", 2024, 1, 1104, 0, ""], ["Journey Together", 2025, 1, 751, 0, ""], ["Destined Rivals", 2025, 1, 1352, 0, ""]]], ["Mega Evolution Series — الأحدث", [["Mega Evolution", 2025, 1, 1097, 0, ""], ["Phantasmal Flames", 2025, 1, 1262, 0, ""], ["Perfect Order", 2026, 1, 627, 0, ""], ["Chaos Rising", 2026, 1, 627, 0, ""], ["Pitch Black", 2026, 1, 655, 0, ""], ["Delta Reign", 2026, 2, 634, 0, ""]]]];
+  var SPECIAL = [["ميني سيت قديمة", [["Southern Islands", 2001, 0, 35062, 1, "بايندر المجموعة"], ["Pokémon Rumble", 2009, 0, 56189, 1, "بوكس الباكات"]]], ["Black & White / XY", [["Dragon Vault", 2012, 0, 7330, 1, "بليستر 3 باكات"], ["Kalos Starter Set", 2013, 0, 203, 1, "ديك واحد"], ["Double Crisis", 2015, 0, 1797, 0, "الباك الواحد"], ["Generations", 2016, 0, 15547, 0, ""]]], ["Sun & Moon", [["Shining Legends", 2017, 0, 4900, 0, ""], ["Dragon Majesty", 2018, 0, 5191, 0, ""], ["Detective Pikachu", 2019, 0, 1836, 0, "كولكشن بوكس"], ["Hidden Fates", 2019, 0, 2343, 0, ""]]], ["Sword & Shield", [["Champion's Path", 2020, 0, 704, 0, ""], ["Shining Fates", 2021, 0, 511, 0, ""], ["Celebrations", 2021, 0, 1061, 0, ""], ["Pokémon GO", 2022, 0, 679, 0, ""], ["Crown Zenith", 2023, 0, 1273, 0, ""]]], ["Scarlet & Violet", [["Scarlet & Violet—151", 2023, 0, 1761, 0, ""], ["Paldean Fates", 2024, 0, 1532, 0, ""], ["Shrouded Fable", 2024, 0, 409, 0, ""], ["Prismatic Evolutions", 2025, 2, 489, 0, ""], ["Black Bolt", 2025, 0, 601, 0, ""], ["White Flare", 2025, 0, 548, 0, ""]]], ["Mega Evolution — الأحدث", [["Ascended Heroes", 2026, 1, 494, 0, ""], ["30th Celebration", 2026, 1, 439, 0, ""]]]];
+  var filter = "all", query = "";
+
+  function statusHtml(s, isSpecial){
+    if(s===1) return '<span class="status-pill owned">\u2713 عندي' + (isSpecial ? ' ETB' : '') + '</span>';
+    if(s===2) return '<span class="status-pill watching">تراقبه</span>';
+    return '<span class="status-none">\u2014</span>';
+  }
+  function matches(name, year, status, era){
+    if(filter==="owned" && status!==1) return false;
+    if(filter==="missing" && status===1) return false;
+    if(query){
+      var hay = (name+" "+year+" "+era).toLowerCase();
+      if(hay.indexOf(query)===-1) return false;
+    }
+    return true;
+  }
+  function render(tableId, data, isSpecial){
+    var tbody = document.querySelector("#"+tableId+" tbody");
+    var html = "", n = 0, shown = 0;
+    data.forEach(function(group){
+      var era = group[0], rowsHtml = "";
+      group[1].forEach(function(r){
+        n++;
+        if(!matches(r[0], r[1], r[2], era)) return;
+        shown++;
+        rowsHtml += '<tr class="'+(r[2]===1?"owned":"")+'">'
+          + '<td class="c-num num">'+n+'</td>'
+          + '<td><span class="set-name en">'+r[0]+'</span></td>'
+          + '<td class="c-year num">'+r[1]+'</td>'
+          + '<td class="c-price num">'+r[3].toLocaleString("en-US")+' <small>درهم</small>'
+          + (r[4] ? '<span class="star" title="سعر من PriceCharting أو وسيط مبيعات eBay">*</span>' : '')
+          + (r[5] ? '<span class="plabel">'+r[5]+'</span>' : '') + '</td>'
+          + '<td class="c-status">'+statusHtml(r[2], isSpecial)+'</td></tr>';
+      });
+      if(rowsHtml) html += '<tr class="era"><td colspan="5"><span class="en">'+era+'</span></td></tr>' + rowsHtml;
+    });
+    if(!shown) html = '<tr class="empty-row"><td colspan="5">ما في إصدار يطابق بحثك</td></tr>';
+    tbody.innerHTML = html;
+  }
+  function renderAll(){ render("table-main", MAIN, false); render("table-special", SPECIAL, true); }
+
+  var TABS = {home:["tab-home","panel-home"], sets:["tab-sets","panel-sets"], mypc:["tab-mypc","panel-mypc"]};
+  function showTab(which){
+    Object.keys(TABS).forEach(function(k){
+      document.getElementById(TABS[k][0]).setAttribute("aria-selected", k===which ? "true" : "false");
+      document.getElementById(TABS[k][1]).hidden = k!==which;
+    });
+  }
+  Object.keys(TABS).forEach(function(k){
+    document.getElementById(TABS[k][0]).addEventListener("click", function(){
+      showTab(k); history.replaceState(null,"","#"+k); window.scrollTo(0,0);
+    });
+  });
+  if(TABS[location.hash.slice(1)]) showTab(location.hash.slice(1));
+
+  /* My PC cards: [id, name, set, number, usd, qty, future, psa] — sorted priciest first */
+  var MYPC = [["144670", "Pikachu (Toys R Us)", "Miscellaneous Cards & Products", "026/083", 434.06, 1, 1, 1], ["10030848", "Meowth (Full Art) (CN)", "Gem Pack Vol. 3", "0207/07", 36.42, 1, 0, 0], ["232339", "Pikachu", "McDonald's 25th Anniversary Promos", "25/25", 35.57, 1, 1, 0], ["251099", "Pikachu V-Union [Set of 4]", "Sword & Shield Promo", "", 27.88, 1, 0, 0], ["250303", "Pikachu", "Celebrations", "005/025", 22.54, 1, 0, 0], ["10009523", "Pikachu (JP)", "Scarlet & Violet Promo JP", "001/SV-P", 17.1, 1, 1, 0], ["10021501", "Detective Pikachu (JP)", "Sun & Moon Promos (JP)", "339/SM-P", 14.07, 1, 1, 0], ["205466", "Meowth VMAX", "Sword & Shield Promo", "SWSH005", 13.2, 1, 0, 0], ["569132", "Pikachu (Cosmos Holo)", "Trick or Trade BOOster Bundle 2024", "018/091", 12.24, 1, 0, 0], ["562088", "Pikachu", "Scarlet & Violet Promo", "190", 8.61, 1, 0, 0], ["478424", "Pikachu VMAX", "Sword & Shield Promo", "SWSH286", 8.2, 1, 0, 0], ["656257", "Psyduck", "Mega Evolution Promos", "007", 7.72, 1, 0, 0], ["250307", "Surfing Pikachu VMAX", "Celebrations", "009/025", 5.39, 1, 0, 0], ["250305", "Flying Pikachu VMAX", "Celebrations", "007/025", 5.36, 1, 0, 0], ["205465", "Meowth V", "Sword & Shield Promo", "SWSH004", 4.78, 1, 0, 0], ["10034885", "Captain Pikachu (Masterball Reverse Holo) (CN)", "Gem Pack Vol. 5", "0105/07", 4.75, 1, 0, 0], ["10028916", "Pidgey (CN)", "Collect 151 Hope", "153/151", 4.27, 1, 0, 0], ["10028913", "Mewtwo (CN)", "Collect 151 Hope", "150/151", 4.19, 1, 0, 0], ["497474", "Pikachu ex", "Paldea Evolved", "063/193", 4.04, 1, 0, 0], ["10030861", "Cubone (Shiny Pattern) (CN)", "Gem Pack Vol. 3", "0406/07", 4.0, 1, 0, 0], ["250306", "Surfing Pikachu V", "Celebrations", "008/025", 3.62, 1, 0, 0], ["253241", "Pikachu V", "Fusion Strike", "086/264", 3.62, 1, 0, 0], ["478423", "Pikachu V", "Sword & Shield Promo", "SWSH285", 3.41, 1, 0, 0], ["250304", "Flying Pikachu V", "Celebrations", "006/025", 3.17, 1, 0, 0], ["10030204", "Pikachu", "Brave Stars (Charm)", "017/127", 3.14, 1, 0, 0], ["10000457", "Pikachu Collection (JP)", "25th Anniversary", "001/028", 2.83, 1, 0, 0], ["10033780", "Pikachu (CN)", "Nine Colours Gathering (Friend)", "044/132", 2.82, 1, 0, 0], ["673358", "Pikachu (Pokemon Day 2026)", "Miscellaneous Cards & Products", "051/162", 2.64, 5, 0, 0], ["10028857", "Gengar (CN)", "Collect 151 Hope", "094/151", 2.5, 1, 0, 0], ["226430", "Pikachu V", "Vivid Voltage", "043/185", 2.23, 1, 0, 0], ["675869", "Pikachu ex", "Ascended Heroes", "057/217", 1.97, 1, 0, 0], ["10034882", "Captain Pikachu (Energy Reverse Holo) (CN)", "Gem Pack Vol. 5", "0101/07", 1.94, 1, 0, 0], ["610383", "Pikachu ex", "Prismatic Evolutions", "028/131", 1.4, 1, 0, 0], ["246881", "Pikachu", "Evolving Skies", "049/203", 1.3, 1, 0, 0], ["665715", "Pikachu ex", "MEGA Dream ex", "044/193", 1.04, 1, 0, 0], ["124048", "Pikachu", "Evolutions", "35/108", 0.96, 1, 0, 0], ["124126", "Here Comes Team Rocket!", "Evolutions", "113/108", 0.94, 1, 0, 0], ["517033", "Pikachu", "SV: 151", "025/165", 0.68, 1, 0, 0], ["684554", "Toxel", "M-P Promotional Cards", "047/M-P", 0.6, 1, 0, 0], ["676897", "Pikachu (Friend Ball)", "Ascended Heroes", "055/217", 0.53, 2, 0, 0], ["451703", "Pikachu", "Silver Tempest", "049/195", 0.48, 1, 0, 0], ["276946", "Pikachu (27)", "Pokemon Go", "027/078", 0.32, 1, 0, 0], ["121214", "Meowth", "Steam Siege", "88", 0.29, 1, 0, 0], ["497473", "Pikachu", "Paldea Evolved", "062/193", 0.27, 1, 0, 0], ["675867", "Pikachu", "Ascended Heroes", "055/217", 0.27, 1, 0, 0], ["684440", "Snorlax", "Perfect Order", "063/088", 0.27, 1, 0, 0], ["674381", "Snorlax", "Nihil Zero", "062/080", 0.25, 1, 0, 0], ["124022", "Charmander", "Evolutions", "9/108", 0.22, 1, 0, 0], ["208503", "Poke Kid", "Sword & Shield Base Set", "173/202", 0.2, 1, 0, 0]];
+  function aed(usd){
+    var v = usd * 3.6725;
+    return v >= 10 ? Math.round(v).toLocaleString("en-US") : (Math.round(v*10)/10).toString();
+  }
+  document.getElementById("pc-grid").innerHTML = MYPC.slice(1).map(function(c){
+    var badges = "";
+    if(c[6]) badges += '<span class="pc-badge future">لها مستقبل</span>';
+    if(c[5] > 1) badges += '<span class="pc-badge qty num">\u00d7' + c[5] + '</span>';
+    var setLine = c[2] + (c[3] ? " \u2022 " + c[3] : "");
+    var total = c[5] > 1 ? '<div class="ctotal">المجموع <span class="num">' + aed(c[4]*c[5]) + '</span> درهم</div>' : "";
+    return '<article class="pc-card">'
+      + '<div class="imgwrap"><img loading="lazy" src="assets/mypc/' + c[0] + '.webp" alt="بطاقة ' + c[1] + '">'
+      + (badges ? '<div class="pc-badges">' + badges + '</div>' : '') + '</div>'
+      + '<h3 class="en">' + c[1] + '</h3>'
+      + '<div class="cset en">' + setLine + '</div>'
+      + '<div class="cprice num">' + aed(c[4]) + ' <small>درهم' + (c[5] > 1 ? ' للوحدة' : '') + '</small></div>'
+      + total + '</article>';
+  }).join("");
+
+  document.querySelectorAll(".filter-row button").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filter = btn.getAttribute("data-filter");
+      document.querySelectorAll(".filter-row button").forEach(function(b){
+        b.setAttribute("aria-pressed", b===btn ? "true" : "false");
+      });
+      renderAll();
+    });
+  });
+  document.getElementById("sets-search").addEventListener("input", function(e){
+    query = e.target.value.trim().toLowerCase();
+    renderAll();
+  });
+  renderAll();
+})();
+</script>
+
+</body>
+</html>
