@@ -196,8 +196,16 @@
     transform:rotate(-6deg);box-shadow:inset 0 0 0 2px var(--card),inset 0 0 0 3.5px var(--red);
   }
   .sold-meta{color:var(--muted);font-size:14.5px;font-weight:500;margin-top:5px;line-height:1.7}
-  .sold-price{font-family:"Cairo";font-weight:900;font-size:30px;line-height:1.2;color:var(--red-dark);white-space:nowrap}
-  .sold-price small{font-size:15px;font-weight:700}
+  .sold-breakdown{flex:none;min-width:190px}
+  .sold-line{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:2px 0}
+  .sold-line .slabel{color:var(--muted);font-size:14.5px;font-weight:600;white-space:nowrap}
+  .sold-line .samt{font-family:"Cairo";font-weight:800;font-size:17px;line-height:1.35;white-space:nowrap}
+  .sold-line .samt small{font-size:13px;font-weight:700}
+  .sold-line.net{margin-top:5px;padding-top:7px;border-top:1px solid var(--line)}
+  .sold-line.net .slabel{color:var(--red-dark);font-weight:800}
+  .sold-line.net .samt{font-weight:900;font-size:26px;line-height:1.2;color:var(--red-dark)}
+  .sold-line.net .samt small{font-size:14px}
+  @media (max-width:520px){.sold-row{align-items:flex-start}.sold-breakdown{min-width:158px}}
   .sold-total{
     margin-top:14px;background:var(--red-bg);border-radius:18px;padding:13px 16px;
     display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
@@ -579,11 +587,15 @@
           </div>
           <div class="sold-meta"><span class="en">Holofoil</span> • <span class="en">Near Mint</span> • من البايندر<br>انباعت 25 ديسمبر 2026</div>
         </div>
-        <div class="sold-price num">200 <small>درهم</small></div>
+        <div class="sold-breakdown">
+          <div class="sold-line"><span class="slabel">سعر البيع</span><span class="samt num">200 <small>درهم</small></span></div>
+          <div class="sold-line"><span class="slabel">عمولة المنصة</span><span class="samt num">-16 <small>درهم</small></span></div>
+          <div class="sold-line net"><span class="slabel">الصافي المستلم</span><span class="samt num">184 <small>درهم</small></span></div>
+        </div>
       </div>
       <div class="sold-total">
-        <span class="tlabel">مجموع البيعات — بيعة وحدة</span>
-        <span class="tamt num">200 <small>درهم</small></span>
+        <span class="tlabel">مجموع الصافي بعد العمولة — بيعة وحدة</span>
+        <span class="tamt num">184 <small>درهم</small></span>
       </div>
     </div>
   </section>
