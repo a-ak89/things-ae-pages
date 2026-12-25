@@ -17,6 +17,7 @@
     --green:#0e9f6e; --green-bg:#e6f7f0; --green-dark:#067a52;
     --orange:#f06423; --orange-bg:#fff0e8; --orange-dark:#c24e12;
     --sky:#2477c9; --sky-bg:#e8f2fd; --sky-dark:#175c9e;
+    --red:#d92d20; --red-bg:#fdeceb; --red-dark:#b42318;
     --shadow:0 10px 30px rgba(16,27,46,.08);
   }
   @media (prefers-color-scheme:dark){
@@ -26,6 +27,7 @@
       --green-bg:#0d2b21; --green-dark:#3dd79f;
       --orange-bg:#33200f; --orange-dark:#ff9a5c;
       --sky-bg:#10283f; --sky-dark:#6db3ee;
+      --red-bg:#3a1712; --red-dark:#ff8a7a;
       --shadow:0 10px 30px rgba(0,0,0,.35);
     }
   }
@@ -181,6 +183,28 @@
   .total-band .tnote{font-size:14.5px;font-weight:600;opacity:.92;margin-top:3px}
   .sell .total-band{background:linear-gradient(140deg,#f57a35,var(--orange) 60%,#d94f0e)}
   .buy .total-band{background:linear-gradient(140deg,#3d8bd8,var(--sky) 60%,#175c9e)}
+
+  /* ---------- sold ---------- */
+  .sold .sec-icon{background:var(--red)} .sold h2{color:var(--red-dark)}
+  .sold-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:4px 2px 14px;border-bottom:1px dashed var(--line)}
+  .sold-info{min-width:0}
+  .sold-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .sold-name{font-family:"Cairo";font-weight:800;font-size:21px;line-height:1.3}
+  .sold-stamp{
+    font-family:"Cairo";font-weight:900;font-size:15px;line-height:1;color:var(--red-dark);
+    border:2.5px solid var(--red);border-radius:9px;padding:6px 13px;white-space:nowrap;
+    transform:rotate(-6deg);box-shadow:inset 0 0 0 2px var(--card),inset 0 0 0 3.5px var(--red);
+  }
+  .sold-meta{color:var(--muted);font-size:14.5px;font-weight:500;margin-top:5px;line-height:1.7}
+  .sold-price{font-family:"Cairo";font-weight:900;font-size:30px;line-height:1.2;color:var(--red-dark);white-space:nowrap}
+  .sold-price small{font-size:15px;font-weight:700}
+  .sold-total{
+    margin-top:14px;background:var(--red-bg);border-radius:18px;padding:13px 16px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .sold-total .tlabel{font-weight:700;font-size:16px;color:var(--red-dark)}
+  .sold-total .tamt{font-family:"Cairo";font-weight:900;font-size:32px;line-height:1.2;color:var(--red-dark);white-space:nowrap}
+  .sold-total .tamt small{font-size:15px;font-weight:800}
 
   .cash{display:flex;align-items:center;gap:14px}
   .cash .coin{
@@ -531,6 +555,36 @@
       <div class="tlabel">المجموع التقريبي</div>
       <div class="tamt num">3,420 <small>درهم</small></div>
       <div class="tnote">ينباع محلياً لهواة بالإمارات، والسعر النهائي حسب السوق</div>
+    </div>
+  </section>
+
+  <!-- ===== تم البيع ===== -->
+  <section class="sold" id="sold">
+    <div class="sec-head">
+      <div class="sec-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.4 2.4 4.6-5"/></svg>
+      </div>
+      <div>
+        <h2>تم البيع</h2>
+        <p>بيعاتك من 25 ديسمبر 2026 ورايح</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sold-row">
+        <div class="sold-info">
+          <div class="sold-title">
+            <span class="sold-name en">Mega Latias ex</span>
+            <span class="sold-stamp">تم البيع</span>
+          </div>
+          <div class="sold-meta"><span class="en">Holofoil</span> • <span class="en">Near Mint</span> • من البايندر<br>انباعت 25 ديسمبر 2026</div>
+        </div>
+        <div class="sold-price num">200 <small>درهم</small></div>
+      </div>
+      <div class="sold-total">
+        <span class="tlabel">مجموع البيعات — بيعة وحدة</span>
+        <span class="tamt num">200 <small>درهم</small></span>
+      </div>
     </div>
   </section>
 
