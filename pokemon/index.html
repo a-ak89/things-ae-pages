@@ -65,10 +65,10 @@
   /* distribution bar */
   .bar{display:flex;height:26px;border-radius:99px;overflow:hidden;margin:22px 0 16px;position:relative;z-index:1;background:rgba(255,255,255,.12)}
   .bar i{display:block;height:100%}
-  .bar .b1{width:63%;background:var(--yellow)}
-  .bar .b2{width:13.9%;background:#4cc38a}
-  .bar .b3{width:12.6%;background:#5aa9e6}
-  .bar .b4{width:10.5%;background:#b18cff}
+  .bar .b1{width:64%;background:var(--yellow)}
+  .bar .b2{width:14%;background:#4cc38a}
+  .bar .b3{width:13%;background:#5aa9e6}
+  .bar .b4{width:9%;background:#b18cff}
 
   .wallets{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
   @media(min-width:640px){.wallets{grid-template-columns:repeat(4,1fr)}}
@@ -187,6 +187,7 @@
   /* ---------- sold ---------- */
   .sold .sec-icon{background:var(--red)} .sold h2{color:var(--red-dark)}
   .sold-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:4px 2px 14px;border-bottom:1px dashed var(--line)}
+  .sold-row + .sold-row{padding-top:14px}
   .sold-info{min-width:0}
   .sold-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
   .sold-name{font-family:"Cairo";font-weight:800;font-size:21px;line-height:1.3}
@@ -371,10 +372,10 @@
   <!-- ===== القيمة الكلية ===== -->
   <header class="hero">
     <div class="label">قيمة مجموعتك اليوم</div>
-    <div class="total"><span class="big num">21,060</span><span class="cur">درهم</span></div>
-    <div class="sub">375 قطعة &nbsp;•&nbsp; 25 ديسمبر 2026</div>
+    <div class="total"><span class="big num">20,770</span><span class="cur">درهم</span></div>
+    <div class="sub">372 قطعة &nbsp;•&nbsp; 31 ديسمبر 2026</div>
 
-    <div class="bar" role="img" aria-label="توزيع القيمة: البوكسات المختومة 63٪، البايندر 14٪، بيكاتشو 13٪، المقيمة 10٪">
+    <div class="bar" role="img" aria-label="توزيع القيمة: البوكسات المختومة 64٪، البايندر 14٪، بيكاتشو 13٪، المقيمة 9٪">
       <i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i>
     </div>
 
@@ -382,7 +383,7 @@
       <div class="wallet">
         <div class="name"><span class="dot" style="background:var(--yellow)"></span>بوكسات مختومة</div>
         <div class="amt num">13,273 <small>درهم</small></div>
-        <div class="meta">14 بوكس &nbsp;•&nbsp; <span class="pct num">63%</span></div>
+        <div class="meta">14 بوكس &nbsp;•&nbsp; <span class="pct num">64%</span></div>
       </div>
       <div class="wallet">
         <div class="name"><span class="dot" style="background:#4cc38a"></span>البايندر</div>
@@ -396,8 +397,8 @@
       </div>
       <div class="wallet">
         <div class="name"><span class="dot" style="background:#b18cff"></span>بطاقات مقيّمة</div>
-        <div class="amt num">2,202 <small>درهم</small></div>
-        <div class="meta">15 بطاقة &nbsp;•&nbsp; <span class="pct num">10%</span></div>
+        <div class="amt num">1,912 <small>درهم</small></div>
+        <div class="meta">12 بطاقة &nbsp;•&nbsp; <span class="pct num">9%</span></div>
       </div>
     </div>
   </header>
@@ -535,10 +536,10 @@
           </svg>
         </div>
         <h3>بطاقات مقيّمة ما تحتاجها</h3>
-        <p><span class="num">14</span> بطاقة مقيّمة، أبقينا <span class="en">Meowth</span> بس</p>
+        <p><span class="num">11</span> بطاقة مقيّمة، أبقينا <span class="en">Meowth</span> بس</p>
         <div class="sell-price">
           <span class="approx">تجيب تقريباً</span>
-          <span class="amount num">1,190 <small>درهم</small></span>
+          <span class="amount num">900 <small>درهم</small></span>
         </div>
       </article>
 
@@ -561,7 +562,7 @@
 
     <div class="total-band">
       <div class="tlabel">المجموع التقريبي</div>
-      <div class="tamt num">3,420 <small>درهم</small></div>
+      <div class="tamt num">3,130 <small>درهم</small></div>
       <div class="tnote">ينباع محلياً لهواة بالإمارات، والسعر النهائي حسب السوق</div>
     </div>
   </section>
@@ -593,9 +594,51 @@
           <div class="sold-line net"><span class="slabel">الصافي المستلم</span><span class="samt num">184 <small>درهم</small></span></div>
         </div>
       </div>
+      <div class="sold-row">
+        <div class="sold-info">
+          <div class="sold-title">
+            <span class="sold-name en">Blaziken V TG14/TG30</span>
+            <span class="sold-stamp">تم البيع</span>
+          </div>
+          <div class="sold-meta"><span class="en">CGC 8.5</span> • بطاقة مقيّمة<br>انباعت 31 ديسمبر 2026</div>
+        </div>
+        <div class="sold-breakdown">
+          <div class="sold-line"><span class="slabel">سعر البيع</span><span class="samt num">50 <small>درهم</small></span></div>
+          <div class="sold-line"><span class="slabel">عمولة المنصة</span><span class="samt num">-4 <small>درهم</small></span></div>
+          <div class="sold-line net"><span class="slabel">الصافي المستلم</span><span class="samt num">46 <small>درهم</small></span></div>
+        </div>
+      </div>
+      <div class="sold-row">
+        <div class="sold-info">
+          <div class="sold-title">
+            <span class="sold-name en">Mega Charizard X ex 094/080 (Japanese)</span>
+            <span class="sold-stamp">تم البيع</span>
+          </div>
+          <div class="sold-meta"><span class="en">CGC 10</span> • بطاقة مقيّمة<br>انباعت 31 ديسمبر 2026</div>
+        </div>
+        <div class="sold-breakdown">
+          <div class="sold-line"><span class="slabel">سعر البيع</span><span class="samt num">120 <small>درهم</small></span></div>
+          <div class="sold-line"><span class="slabel">عمولة المنصة</span><span class="samt num">-9.6 <small>درهم</small></span></div>
+          <div class="sold-line net"><span class="slabel">الصافي المستلم</span><span class="samt num">110.4 <small>درهم</small></span></div>
+        </div>
+      </div>
+      <div class="sold-row">
+        <div class="sold-info">
+          <div class="sold-title">
+            <span class="sold-name en">Radiant Charizard 011/071 (Japanese)</span>
+            <span class="sold-stamp">تم البيع</span>
+          </div>
+          <div class="sold-meta"><span class="en">CGC 10</span> • بطاقة مقيّمة<br>انباعت 31 ديسمبر 2026</div>
+        </div>
+        <div class="sold-breakdown">
+          <div class="sold-line"><span class="slabel">سعر البيع</span><span class="samt num">120 <small>درهم</small></span></div>
+          <div class="sold-line"><span class="slabel">عمولة المنصة</span><span class="samt num">-9.6 <small>درهم</small></span></div>
+          <div class="sold-line net"><span class="slabel">الصافي المستلم</span><span class="samt num">110.4 <small>درهم</small></span></div>
+        </div>
+      </div>
       <div class="sold-total">
-        <span class="tlabel">مجموع الصافي بعد العمولة — بيعة وحدة</span>
-        <span class="tamt num">184 <small>درهم</small></span>
+        <span class="tlabel">مجموع الصافي بعد العمولة — 4 بيعات</span>
+        <span class="tamt num">450.8 <small>درهم</small></span>
       </div>
     </div>
   </section>
